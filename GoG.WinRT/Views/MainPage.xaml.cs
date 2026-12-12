@@ -25,14 +25,14 @@ namespace GoG.WinRT.Views
         {
             // Populate the scenario list from the SampleConfiguration.cs file
             //ScenarioControl.ItemsSource = scenarios;
-            if (Window.Current.Bounds.Width < 640)
-            {
-                ScenarioControl.SelectedIndex = -1;
-            }
-            else
-            {
-                ScenarioControl.SelectedIndex = 0;
-            }
+            //if (Window.Current.Bounds.Width < 640)
+            //{
+            //    ScenarioControl.SelectedIndex = -1;
+            //}
+            //else
+            //{
+            //    ScenarioControl.SelectedIndex = 0;
+            //}
         }
 
         public void HideStatus()

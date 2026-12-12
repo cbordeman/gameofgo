@@ -1,15 +1,16 @@
-﻿using System;
-using System.Text;
-using System.Threading.Tasks;
-using Microsoft.Practices.Unity;
-using Windows.ApplicationModel.Activation;
-using Windows.UI.Xaml;
-using Windows.UI.Xaml.Controls;
-using GoG.Infrastructure.Engine;
+﻿using GoG.Infrastructure.Engine;
 using GoG.WinRT.Services;
 using Microsoft.HockeyApp;
 using Microsoft.Practices.Prism.Mvvm;
 using Microsoft.Practices.Prism.Mvvm.Interfaces;
+using Microsoft.Practices.Unity;
+using System;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading.Tasks;
+using Windows.ApplicationModel.Activation;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
 
 namespace GoG.WinRT
 {
@@ -82,15 +83,16 @@ namespace GoG.WinRT
 
             this.InitializeComponent();
 
-            this.UnhandledException += OnUnhandledException;
+            this.UnhandledException += App_UnhandledException;
 
             this.RequestedTheme = ApplicationTheme.Dark;
         }
 
-        private void OnUnhandledException(object sender, UnhandledExceptionEventArgs e)
+        private void App_UnhandledException(object sender, 
+            Windows.UI.Xaml.UnhandledExceptionEventArgs e)
         {
             //e.Handled = true;
-            
+
             //var msg = $"Unhandled exception:\nType: {e.GetType().Name}\nMessage: {e.Message}";
         }
 
@@ -141,7 +143,7 @@ namespace GoG.WinRT
             // for mapping view names to view types, you can override 
             // the MvvmAppBase.GetPageNameToTypeResolver method
             if (args.PreviousExecutionState != ApplicationExecutionState.Terminated)
-                NavigationService.Navigate("Main", null);
+                NavigationService.Navigate("SinglePlayer", null);
         }
 
         
