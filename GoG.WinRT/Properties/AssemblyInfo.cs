@@ -10,7 +10,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
 [assembly: AssemblyProduct("The Game of Go")]
-[assembly: AssemblyCopyright("Copyright © 2013 Chris Bordeman")]
+[assembly: AssemblyCopyright("Copyright © 2026 Chris Bordeman")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 

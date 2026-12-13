@@ -3,16 +3,15 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using GoG.Board;
-using Microsoft.Practices.Unity;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using Windows.System;
 using Windows.UI.Xaml.Navigation;
 using GoG.Infrastructure.Engine;
 using GoG.Infrastructure.Services.Engine;
 using Microsoft.Practices.Prism.Commands;
 using Microsoft.Practices.Prism.Mvvm;
+using Unity;
 
 namespace GoG.WinRT.ViewModels
 {

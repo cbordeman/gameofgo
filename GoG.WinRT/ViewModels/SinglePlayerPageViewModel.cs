@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using Windows.System;
-using Microsoft.Practices.Unity;
 using GoG.Infrastructure.Engine;
 using GoG.Infrastructure.Services.Engine;
 using Microsoft.Practices.Prism.Commands;
 using Microsoft.Practices.Prism.Mvvm;
+using Unity;
 
 namespace GoG.WinRT.ViewModels
 {

@@ -3,11 +3,11 @@ using GoG.WinRT.Services;
 using Microsoft.HockeyApp;
 using Microsoft.Practices.Prism.Mvvm;
 using Microsoft.Practices.Prism.Mvvm.Interfaces;
-using Microsoft.Practices.Unity;
 using System;
-using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
+using Unity;
+using Unity.Lifetime;
 using Windows.ApplicationModel.Activation;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
@@ -21,64 +21,66 @@ namespace GoG.WinRT
     {
         public App()
         {
-            HockeyClient.Current.Configure("98be9ebbbbd7439cbb22b51a29fd6e51",
+            _ = HockeyClient.Current.Configure("98be9ebbbbd7439cbb22b51a29fd6e51",
                 new TelemetryConfiguration()
                 {
-                    DescriptionLoader = ex =>
-                    {
-                        var msg = new StringBuilder();
+                    EnableDiagnostics = true,
 
-                        ex = ex.GetBaseException();
+                    //DescriptionLoader = ex =>
+                    //{
+                    //    var msg = new StringBuilder();
 
-                        msg.AppendLine("Base Exception Type: " + ex.GetType().FullName);
-                        
-                        if (_container != null)
-                        {
-                            var nav = this.NavigationService;
-                            if (nav != null)
-                                msg.AppendLine("INavigationService.CanGoBack() == " + nav.CanGoBack());
+                    //    ex = ex.GetBaseException();
 
-                        }
-                        
-                        if (Window.Current == null)
-                            msg.AppendLine("Window.Current is NULL.");
-                        else
-                        {
-                            if (Window.Current.Content == null)
-                                msg.AppendLine("Window.Current.Content is NULL.");
-                            else
-                            {
-                                var rf = Window.Current.Content as Frame;
-                                if (rf == null)
-                                    msg.AppendLine("Root frame is NULL.");
-                                else
-                                {
-                                    msg.AppendLine("rootFrame.CurrentSourcePageType is " + rf.CurrentSourcePageType.Name);
-                                    if (rf.BackStack != null)
-                                        foreach (var p in rf.BackStack)
-                                            msg.AppendLine("Back page: " + p.SourcePageType.Name);
-                                    if (rf.ForwardStack != null)
-                                        foreach (var p in rf.ForwardStack)
-                                            msg.AppendLine("Forward page: " + p.SourcePageType.Name);
-                                }
-                            }
-                        }
+                    //    msg.AppendLine("Base Exception Type: " + ex.GetType().FullName);
 
-                        if (ex.Source != null)
-                            msg.AppendLine("Source: " + ex.Source);
+                    //    if (_container != null)
+                    //    {
+                    //        var nav = this.NavigationService;
+                    //        if (nav != null)
+                    //            msg.AppendLine("INavigationService.CanGoBack() == " + nav.CanGoBack());
 
-                        if (ex.Data != null && ex.Data.Keys.Count > 0)
-                            foreach (var d in ex.Data.Keys)
-                                msg.AppendLine(d.ToString());
+                    //    }
 
-                        if (ex.InnerException != null)
-                            msg.AppendLine(
-                                $"INNER Exception HResult: {ex.HResult}\nINNER EXCEPTION DETAILS:\n{ex.InnerException}");
+                    //    if (Window.Current == null)
+                    //        msg.AppendLine("Window.Current is NULL.");
+                    //    else
+                    //    {
+                    //        if (Window.Current.Content == null)
+                    //            msg.AppendLine("Window.Current.Content is NULL.");
+                    //        else
+                    //        {
+                    //            var rf = Window.Current.Content as Frame;
+                    //            if (rf == null)
+                    //                msg.AppendLine("Root frame is NULL.");
+                    //            else
+                    //            {
+                    //                msg.AppendLine("rootFrame.CurrentSourcePageType is " + rf.CurrentSourcePageType.Name);
+                    //                if (rf.BackStack != null)
+                    //                    foreach (var p in rf.BackStack)
+                    //                        msg.AppendLine("Back page: " + p.SourcePageType.Name);
+                    //                if (rf.ForwardStack != null)
+                    //                    foreach (var p in rf.ForwardStack)
+                    //                        msg.AppendLine("Forward page: " + p.SourcePageType.Name);
+                    //            }
+                    //        }
+                    //    }
 
-                        msg.AppendLine($"Message: {ex.Message}\nException HResult: {ex.HResult}");
+                    //    if (ex.Source != null)
+                    //        msg.AppendLine("Source: " + ex.Source);
 
-                        return msg.ToString();
-                    }
+                    //    if (ex.Data != null && ex.Data.Keys.Count > 0)
+                    //        foreach (var d in ex.Data.Keys)
+                    //            msg.AppendLine(d.ToString());
+
+                    //    if (ex.InnerException != null)
+                    //        msg.AppendLine(
+                    //            $"INNER Exception HResult: {ex.HResult}\nINNER EXCEPTION DETAILS:\n{ex.InnerException}");
+
+                    //    msg.AppendLine($"Message: {ex.Message}\nException HResult: {ex.HResult}");
+
+                    //    return msg.ToString();
+                    //}
                 });
 
             this.InitializeComponent();

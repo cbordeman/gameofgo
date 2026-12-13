@@ -1,6 +1,5 @@
 ﻿using Microsoft.Practices.Prism.Commands;
-using Microsoft.Practices.Prism.StoreApps;
-using Microsoft.Practices.Unity;
+using Unity;
 
 namespace GoG.WinRT.ViewModels
 {
