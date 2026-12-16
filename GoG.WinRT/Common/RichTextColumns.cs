@@ -118,7 +118,7 @@ namespace GoG.WinRT.Common
             if (this._overflowColumns == null)
             {
                 Children.Add(this.RichTextContent);
-                this._overflowColumns = new List<RichTextBlockOverflow>();
+                this._overflowColumns = [];
             }
 
             // Start by measuring the original RichTextBlock content

@@ -27,7 +27,10 @@ namespace GoG.Infrastructure
         public static string CombineStrings(this IEnumerable<string> strings, string separator = " ")
         {
             var rval = new StringBuilder(1500);
-            var list = strings as List<string> ?? strings.ToList();
+            var list = strings as List<string> ??
+            [
+                .. strings
+            ];
             for (int i = 0; i < list.Count; i++)
             {
                 var s = list[i];

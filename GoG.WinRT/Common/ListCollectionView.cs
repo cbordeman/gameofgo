@@ -66,10 +66,10 @@ namespace GoG.WinRT.Common
         public ListCollectionView(object source)
         {
             // view exposed to consumers
-            _view = new List<object>();
+            _view = [];
 
             // sort descriptor collection
-            _sort = new ObservableCollection<SortDescription>();
+            _sort = [];
             _sort.CollectionChanged += _sort_CollectionChanged;
             _sortProps = new Dictionary<string, PropertyInfo>();
 

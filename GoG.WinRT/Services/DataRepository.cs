@@ -462,7 +462,7 @@ namespace GoG.WinRT.Services
                 GetStones(); // Gets the new _state.BlackPositions and _state.WhitePositions.
 
                 if (_state.GoMoveHistory == null)
-                    _state.GoMoveHistory = new List<GoMoveHistoryItem>();
+                    _state.GoMoveHistory = [];
                 for (int i = 0; i < moves; i++)
                     _state.GoMoveHistory.RemoveAt(_state.GoMoveHistory.Count - 1);
 
@@ -502,13 +502,19 @@ namespace GoG.WinRT.Services
             public MyResponse(string code, IEnumerable<string> lines)
             {
                 Code = code;
-                Lines = new List<string>(lines);
+                Lines =
+                [
+                    .. lines
+                ];
             }
 
             public MyResponse(string code, string msg)
             {
                 Code = code;
-                Lines = new List<string> {msg};
+                Lines =
+                [
+                    msg
+                ];
             }
 
             public string Code { get; set; }

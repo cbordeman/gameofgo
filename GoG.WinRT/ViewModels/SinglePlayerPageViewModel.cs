@@ -16,12 +16,13 @@ namespace GoG.WinRT.ViewModels
         public SinglePlayerPageViewModel(IUnityContainer c) : base(c)
         {
             _boardEdgeSize = 9;
-            _sizes = new List<Pair>
-                {
-                    new Pair("9x9 (Small)", 9),
-                    new Pair("13x13 (Medium)", 13),
-                    new Pair("19x19 (Full Size)", 19)
-                };
+            _sizes =
+            [
+
+                new Pair("9x9 (Small)", 9),
+                new Pair("13x13 (Medium)", 13),
+                new Pair("19x19 (Full Size)", 19)
+            ];
             //_secondsPerTurn = 15;
             //_seconds = new List<Pair>
             //    {
@@ -34,25 +35,27 @@ namespace GoG.WinRT.ViewModels
             //for (int i = 3; i <= 180; i++)
             //    _seconds.Add(new Pair(i + " Seconds", i));
             _difficultyLevel = 6;
-            _difficulties = new List<Pair>
-                {
-                    new Pair("1 (Novice)", 0),
-                    new Pair("2", 1),
-                    new Pair("3", 2),
-                    new Pair("4 (Easy)", 3),
-                    new Pair("5", 4),
-                    new Pair("6", 5),
-                    new Pair("7 (Normal)", 6),
-                    new Pair("8", 7),
-                    new Pair("9", 8),
-                    new Pair("10 (Hard)", 9),
-                };
+            _difficulties =
+            [
+
+                new Pair("1 (Novice)", 0),
+                new Pair("2", 1),
+                new Pair("3", 2),
+                new Pair("4 (Easy)", 3),
+                new Pair("5", 4),
+                new Pair("6", 5),
+                new Pair("7 (Normal)", 6),
+                new Pair("8", 7),
+                new Pair("9", 8),
+                new Pair("10 (Hard)", 9)
+            ];
             _color = (int)GoColor.Black;
-            _colors = new List<Pair>
-                {
-                    new Pair("Black", (int)GoColor.Black),
-                    new Pair("White", (int)GoColor.White)
-                };
+            _colors =
+            [
+
+                new Pair("Black", (int)GoColor.Black),
+                new Pair("White", (int)GoColor.White)
+            ];
             _name = "Homer";
             //_komi = (decimal)4.5;
             
@@ -268,7 +271,7 @@ namespace GoG.WinRT.ViewModels
                         GoColor.Black,
                         "",
                         "",
-                        new List<GoMoveHistoryItem>(), 
+                        [], 
                         0);
                     resp = await DataRepository.StartAsync(tmpNewGame, tmpState);
                     BusyMessage = null;

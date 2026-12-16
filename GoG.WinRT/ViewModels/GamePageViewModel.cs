@@ -866,7 +866,7 @@ namespace GoG.WinRT.ViewModels
             Player1 = new PlayerViewModel(state.Player1, GoColor.Black);
             Player2 = new PlayerViewModel(state.Player2, GoColor.White);
 
-            _players = new[] { Player1, Player2 };
+            _players = [Player1, Player2];
 
             WhoseTurn = state.WhoseTurn == GoColor.Black ? 0 : 1;
             OnPropertyChanged(nameof(WhoseTurn));
@@ -897,7 +897,7 @@ namespace GoG.WinRT.ViewModels
             int whitePrisoners = 0;
 
             // Save history.
-            History = new ObservableCollection<GoMoveHistoryItem>();
+            History = [];
             foreach (var h in state.GoMoveHistory)
             {
                 History.Insert(0, h);

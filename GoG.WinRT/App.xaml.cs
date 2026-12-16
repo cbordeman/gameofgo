@@ -2,15 +2,12 @@
 using GoG.WinRT.Services;
 using Microsoft.HockeyApp;
 using Microsoft.Practices.Prism.Mvvm;
-using Microsoft.Practices.Prism.Mvvm.Interfaces;
 using System;
-using System.Text;
 using System.Threading.Tasks;
 using Unity;
 using Unity.Lifetime;
 using Windows.ApplicationModel.Activation;
 using Windows.UI.Xaml;
-using Windows.UI.Xaml.Controls;
 
 namespace GoG.WinRT
 {
@@ -24,7 +21,7 @@ namespace GoG.WinRT
             _ = HockeyClient.Current.Configure("98be9ebbbbd7439cbb22b51a29fd6e51",
                 new TelemetryConfiguration()
                 {
-                    EnableDiagnostics = true,
+                    EnableDiagnostics = true
 
                     //DescriptionLoader = ex =>
                     //{
@@ -99,7 +96,7 @@ namespace GoG.WinRT
         }
 
         // New up the singleton container that will be used for type resolution in the app
-        readonly IUnityContainer _container = new UnityContainer();
+        readonly IUnityContainer container = new UnityContainer();
         
         protected override void OnRegisterKnownTypesForSerialization()
         {
@@ -157,20 +154,20 @@ namespace GoG.WinRT
         protected override async Task OnInitializeAsync(IActivatedEventArgs args)
         {
             // Register MvvmAppBase services with the container so that view models can take dependencies on them
-            _container.RegisterInstance<ISessionStateService>(SessionStateService);
-            _container.RegisterInstance<INavigationService>(NavigationService);
+            container.RegisterInstance(SessionStateService);
+            container.RegisterInstance(NavigationService);
             // Register any app specific types with the container
-            _container.RegisterType(typeof(IDataRepository), typeof(DataRepository), new ContainerControlledLifetimeManager());
+            container.RegisterType(typeof(IDataRepository), typeof(DataRepository), new ContainerControlledLifetimeManager());
 
             // Set a factory for the ViewModelLocator to use the container to construct view models so their 
             // dependencies get injected by the container
-            ViewModelLocationProvider.SetDefaultViewModelFactory((viewModelType) => _container.Resolve(viewModelType));
+            ViewModelLocationProvider.SetDefaultViewModelFactory((viewModelType) => container.Resolve(viewModelType));
 
         }
         
         protected override object Resolve(Type type)
         {
-            return _container.Resolve(type);
+            return container.Resolve(type);
         }
     }
 }

@@ -10,14 +10,17 @@ namespace GoG.Infrastructure
         /// Converts a Go position like A15 to a board point, which is indexed at 0 and the Y axis is inverted.
         /// </summary>
         /// <param name="p"></param>
+        /// <param name="edgeSize"></param>
+        /// <param name="x"></param>
+        /// <param name="y"></param>
         /// <returns></returns>
         public static void EncodePosition(string p, int edgeSize, out int x, out int y)
         {
-            if (p == null) throw new ArgumentNullException("p");
+            if (p == null) throw new ArgumentNullException(nameof(p));
 
             try
             {
-                var firstCharArray = Encoding.UTF8.GetBytes(new[] { p[0] });
+                var firstCharArray = Encoding.UTF8.GetBytes([p[0]]);
                 x = firstCharArray[0] - 64;
                 // I is skipped.
                 if (x > 8)
@@ -47,7 +50,7 @@ namespace GoG.Infrastructure
             if (x >= 8)
                 x++;
 
-            char[] charsOf = Encoding.UTF8.GetChars(new[] { (byte)(x + 65) });
+            char[] charsOf = Encoding.UTF8.GetChars([(byte)(x + 65)]);
             string rval = charsOf[0].ToString();
 
             return rval;
@@ -55,7 +58,7 @@ namespace GoG.Infrastructure
 
         public static string GetResultCodeFriendlyMessage(GoResultCode code)
         {
-            string msg = null;
+            string msg;
             switch (code)
             {
                 case GoResultCode.CommunicationError:

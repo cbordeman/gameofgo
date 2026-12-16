@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
 [assembly: AssemblyProduct("GoG.Board")]
-[assembly: AssemblyCopyright("Copyright © Chris Bordeman 2013")]
+[assembly: AssemblyCopyright("Copyright © Chris Bordeman 2027")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 

@@ -6,7 +6,6 @@ using GoG.Infrastructure;
 using System.Linq;
 using System.Windows.Input;
 using Windows.UI.Xaml.Media.Animation;
-using FuegoLib;
 using Windows.Foundation;
 using Windows.UI;
 using Windows.UI.Text;
@@ -26,15 +25,15 @@ namespace GoG.Board
     [TemplatePart(Name = "PART_GameCanvas", Type = typeof(Canvas))]
     public sealed class GameBoard : Control
     {
-        private Grid _topGrid;
-        private Storyboard _displayMessageStoryboard;
-        private Storyboard _hideMessageStoryboard;
-        private Grid _messageDisplay;
-        private Grid _gridContainer;
+        private Grid topGrid;
+        private Storyboard displayMessageStoryboard;
+        private Storyboard hideMessageStoryboard;
+        private Grid messageDisplay;
+        private Grid gridContainer;
         // The UI elements, indexed by their position, like "A19".
-        private Dictionary<string, GamePiece> _pieces;
-        private Border _gameBorder;
-        private double _circleMargin;
+        private Dictionary<string, GamePiece> pieces;
+        private Border gameBorder;
+        private double circleMargin;
 
         public GameBoard()
         {
@@ -73,12 +72,12 @@ namespace GoG.Board
 
         protected override void OnApplyTemplate()
         {
-            _topGrid = GetTemplateChild("TopGrid") as Grid;
-            _gameBorder = GetTemplateChild("PART_GameBorder") as Border;
-            _gridContainer = GetTemplateChild("PART_GridContainer") as Grid;
-            _displayMessageStoryboard = _topGrid.Resources["DisplayMessageStoryboard"] as Storyboard;
-            _hideMessageStoryboard = _topGrid.Resources["HideMessageStoryboard"] as Storyboard;
-            _messageDisplay = GetTemplateChild("MessageDisplay") as Grid;
+            topGrid = GetTemplateChild("TopGrid") as Grid;
+            gameBorder = GetTemplateChild("PART_GameBorder") as Border;
+            gridContainer = GetTemplateChild("PART_GridContainer") as Grid;
+            displayMessageStoryboard = topGrid.Resources["DisplayMessageStoryboard"] as Storyboard;
+            hideMessageStoryboard = topGrid.Resources["HideMessageStoryboard"] as Storyboard;
+            messageDisplay = GetTemplateChild("MessageDisplay") as Grid;
 
             base.OnApplyTemplate();
         }
@@ -101,8 +100,8 @@ namespace GoG.Board
 
         public void DisplayMessageAnimation()
         {
-            if (_displayMessageStoryboard != null)
-                _displayMessageStoryboard.Begin();
+            if (displayMessageStoryboard != null)
+                displayMessageStoryboard.Begin();
             else
             {
                 // This control isn't fully loaded yet, delay on another thread
@@ -110,16 +109,16 @@ namespace GoG.Board
                 Task.Factory.StartNew(
                     async () =>
                     {
-                        while(_displayMessageStoryboard == null)
+                        while(displayMessageStoryboard == null)
                             Task.Delay(100).Wait();
-                        await Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () => { _displayMessageStoryboard?.Begin(); });
+                        await Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () => { displayMessageStoryboard?.Begin(); });
                     });
             }
         }
         
         public void HideMessageAnimation()
         {
-            _hideMessageStoryboard?.Begin();
+            hideMessageStoryboard?.Begin();
         }
 
         /// <summary>
@@ -132,7 +131,7 @@ namespace GoG.Board
 
             var edgesize = BoardEdgeSize;
 
-            if (edgesize == 0 || _gameBorder == null || _gridContainer == null)
+            if (edgesize == 0 || gameBorder == null || gridContainer == null)
                 return;
 
             // Handle various GameViewModel events to trigger animations and visual state changes.
@@ -152,39 +151,39 @@ namespace GoG.Board
             //    if (e2.PropertyName.Equals("IsShowingPauseDisplay")) UpdateState();
             //};
 
-            _pieces = new Dictionary<string, GamePiece>();
+            pieces = new Dictionary<string, GamePiece>();
 
-            _pieces.Clear();
-            for (int i = _gridContainer.Children.Count - 1; i >= 0; i--)
+            pieces.Clear();
+            for (int i = gridContainer.Children.Count - 1; i >= 0; i--)
             {
-                var e = _gridContainer.Children[i];
+                var e = gridContainer.Children[i];
                 if (!(e is Grid || e is Border))
-                    _gridContainer.Children.Remove(e);
+                    gridContainer.Children.Remove(e);
             }
             //_gridContainer.Children.Clear();
-            _gridContainer.ColumnDefinitions.Clear();
-            _gridContainer.RowDefinitions.Clear();
+            gridContainer.ColumnDefinitions.Clear();
+            gridContainer.RowDefinitions.Clear();
 
             // Add left and top column and row.
-            _gridContainer.RowDefinitions.Add(new RowDefinition { Height = new GridLength(0, GridUnitType.Auto) });
-            _gridContainer.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0, GridUnitType.Auto) });
+            gridContainer.RowDefinitions.Add(new RowDefinition { Height = new GridLength(0, GridUnitType.Auto) });
+            gridContainer.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0, GridUnitType.Auto) });
 
             // Add columns and rows for pieces.
             for (int i = 0; i < edgesize * 2; i++)
             {
-                _gridContainer.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
-                _gridContainer.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+                gridContainer.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+                gridContainer.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             }
 
             // Add right and bottom column and row.
-            _gridContainer.RowDefinitions.Add(new RowDefinition { Height = new GridLength(0, GridUnitType.Auto) });
-            _gridContainer.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0, GridUnitType.Auto) });
+            gridContainer.RowDefinitions.Add(new RowDefinition { Height = new GridLength(0, GridUnitType.Auto) });
+            gridContainer.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0, GridUnitType.Auto) });
 
             // Put grids in the right place.
-            Grid.SetColumnSpan(_gameBorder, edgesize * 2);
-            Grid.SetRowSpan(_gameBorder, edgesize * 2);
-            Grid.SetColumnSpan(_messageDisplay, edgesize * 2);
-            Grid.SetRowSpan(_messageDisplay, edgesize * 2);
+            Grid.SetColumnSpan(gameBorder, edgesize * 2);
+            Grid.SetRowSpan(gameBorder, edgesize * 2);
+            Grid.SetColumnSpan(messageDisplay, edgesize * 2);
+            Grid.SetRowSpan(messageDisplay, edgesize * 2);
 
 
             double lineThickness = edgesize == 9 ? 2.2 : (edgesize == 13 ? 1.8 : 1.5);
@@ -200,7 +199,7 @@ namespace GoG.Board
                     tb.VerticalAlignment = VerticalAlignment.Center;
                     tb.SetValue(Grid.RowSpanProperty, 2);
                     tb.SetValue(Grid.RowProperty, (row * 2) + 1);
-                    _gridContainer.Children.Add(tb);
+                    gridContainer.Children.Add(tb);
 
                     tb = CreateTextBlock((edgesize - row).ToString());
                     tb.HorizontalAlignment = HorizontalAlignment.Left;
@@ -208,7 +207,7 @@ namespace GoG.Board
                     tb.SetValue(Grid.ColumnProperty, (edgesize * 2) + 1);
                     tb.SetValue(Grid.RowSpanProperty, 2);
                     tb.SetValue(Grid.RowProperty, (row * 2) + 1);
-                    _gridContainer.Children.Add(tb);
+                    gridContainer.Children.Add(tb);
                 }
 
                 // Create horizontal line.
@@ -227,7 +226,7 @@ namespace GoG.Board
                 line.SetValue(Grid.RowProperty, (row * 2) + 1);
                 line.SetValue(Grid.RowSpanProperty, 2);
 
-                _gridContainer.Children.Add(line);
+                gridContainer.Children.Add(line);
             }
 
             // Add dots
@@ -275,14 +274,14 @@ namespace GoG.Board
                     tb.HorizontalAlignment = HorizontalAlignment.Center;
                     tb.SetValue(Grid.ColumnSpanProperty, 2);
                     tb.SetValue(Grid.ColumnProperty, (col * 2) + 1);
-                    _gridContainer.Children.Add(tb);
+                    gridContainer.Children.Add(tb);
 
                     tb = CreateTextBlock(letter);
                     tb.HorizontalAlignment = HorizontalAlignment.Center;
                     tb.SetValue(Grid.RowProperty, (edgesize * 2) + 1);
                     tb.SetValue(Grid.ColumnSpanProperty, 2);
                     tb.SetValue(Grid.ColumnProperty, (col * 2) + 1);
-                    _gridContainer.Children.Add(tb);
+                    gridContainer.Children.Add(tb);
                 }
 
                 // Create vertical line.
@@ -301,18 +300,18 @@ namespace GoG.Board
                 line.SetValue(Grid.ColumnProperty, (col * 2) + 1);
                 line.SetValue(Grid.ColumnSpanProperty, 2);
 
-                _gridContainer.Children.Add(line);
+                gridContainer.Children.Add(line);
             }
 
             // Smaller boards allow more space between pieces.
-            _circleMargin = edgesize == 9 ? 6 : (edgesize == 13 ? 4 : 3);
+            circleMargin = edgesize == 9 ? 6 : (edgesize == 13 ? 4 : 3);
 
             for (int row = 0; row < edgesize; row++)
             {
                 for (int column = 0; column < edgesize; column++)
                 {
                     // Create piece (every other row/column) and set its column, row, colspan, and rowspan.
-                    var gamePiece = new GamePiece(EngineHelpers.DecodePosition(column, row, edgesize), _circleMargin, null, GoColor.Black, false, false, false);
+                    var gamePiece = new GamePiece(EngineHelpers.DecodePosition(column, row, edgesize), circleMargin, null, GoColor.Black, false, false, false);
                     gamePiece.SetValue(Grid.ColumnProperty, (column * 2) + 1);
                     gamePiece.SetValue(Grid.ColumnSpanProperty, 2);
                     gamePiece.SetValue(Grid.RowProperty, (row * 2) + 1);
@@ -321,9 +320,9 @@ namespace GoG.Board
                     gamePiece.Click += GamePieceOnClick;
 
 
-                    _pieces[DecodePosition(new Point(column, row))] = gamePiece;
+                    pieces[DecodePosition(new Point(column, row))] = gamePiece;
 
-                    _gridContainer.Children.Add(gamePiece);
+                    gridContainer.Children.Add(gamePiece);
                 }
             }
 
@@ -382,12 +381,12 @@ namespace GoG.Board
             dot.SetValue(Grid.RowProperty, row * 2 + 1);
             dot.SetValue(Grid.RowSpanProperty, 2);
 
-            _gridContainer.Children.Add(dot);
+            gridContainer.Children.Add(dot);
         }
 
         public void FixPieces()
         {
-            foreach (GamePiece p in _gridContainer.Children.Where(piece => piece is GamePiece))
+            foreach (GamePiece p in gridContainer.Children.Where(piece => piece is GamePiece))
                 p.UpdateVisualState();
         }
 
@@ -413,7 +412,7 @@ namespace GoG.Board
             Grid.SetRow(indicator, (int)location.Y * 2);   //Set the y location
             Grid.SetRowSpan(indicator, 2);
             indicator.VerticalAlignment = VerticalAlignment.Center;
-            _gridContainer.Children.Add(indicator);
+            gridContainer.Children.Add(indicator);
         }
 
         /// <summary>
@@ -476,7 +475,7 @@ namespace GoG.Board
             // If the board has been initialized, we create the linkages.  If not, we don't.
             // This method is called when Pieces changes, and after the board is loaded, so
             // the linkage will happen in one place or another, maybe both.
-            if (_pieces == null || Pieces == null)
+            if (pieces == null || Pieces == null)
                 return;
 
             // Avoid double subscription.
@@ -501,7 +500,7 @@ namespace GoG.Board
             var piece = (PieceStateViewModel)sender;
 
             // Get and update the UI control.
-            var ctl = _pieces[piece.Position];
+            var ctl = pieces[piece.Position];
             Debug.Assert(ctl != null, "ctl was null");
             ctl.Sequence = piece.Sequence;
             ctl.Color = piece.Color;

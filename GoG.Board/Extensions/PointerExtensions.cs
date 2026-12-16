@@ -12,7 +12,7 @@ namespace GoG.Board.Extensions
 {
     public static class PointerExtensions
     {
-        private static readonly Point ORIGIN = new Point(0, 0);
+        private static readonly Point Origin = new Point(0, 0);
 
         /// <summary>
         /// Returns the latest position of the pointer relative to the current window
@@ -32,7 +32,7 @@ namespace GoG.Board.Extensions
         {
             var windowPos = pointer.GetPosition();
             var elementToWindowTransform = relativeTo.TransformToVisual(Window.Current.Content);
-            var elementToWindowOffset = elementToWindowTransform.TransformPoint(ORIGIN);
+            var elementToWindowOffset = elementToWindowTransform.TransformPoint(Origin);
 
             return new Point(windowPos.X - elementToWindowOffset.X,
                                 windowPos.Y - elementToWindowOffset.Y);

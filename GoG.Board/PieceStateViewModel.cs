@@ -10,55 +10,55 @@ namespace GoG.Board
         public PieceStateViewModel(string position, string sequence, GoColor? color,
             bool isHint, bool isNewPiece, bool isNewCapture)
         {
-            _position = position;
-            _sequence = sequence;
-            _color = color;
-            _isHint = isHint;
-            _isNewPiece = isNewPiece;
-            _isNewCapture = isNewCapture;
+            this.position = position;
+            this.sequence = sequence;
+            this.color = color;
+            this.isHint = isHint;
+            this.isNewPiece = isNewPiece;
+            this.isNewCapture = isNewCapture;
         }
 
         public event EventHandler MultiplePropertiesChanged;
 
-        readonly string _position;
+        readonly string position;
         public string Position 
         {
-            get { return _position; }
+            get { return position; }
         }
 
-        string _sequence;
+        string sequence;
         public string Sequence
         {
-            get { return _sequence; }
-            set { SetProperty(ref _sequence, value); }
+            get { return sequence; }
+            set { SetProperty(ref sequence, value); }
         }
 
-        GoColor? _color;
+        GoColor? color;
         public GoColor? Color
         {
-            get { return _color; }
-            set { SetProperty(ref _color, value); }
+            get { return color; }
+            set { SetProperty(ref color, value); }
         }
 
-        bool _isHint;
+        bool isHint;
         public bool IsHint
         {
-            get { return _isHint; }
-            set { SetProperty(ref _isHint, value); }
+            get { return isHint; }
+            set { SetProperty(ref isHint, value); }
         }
 
-        bool _isNewPiece;
+        bool isNewPiece;
         public bool IsNewPiece
         {
-            get { return _isNewPiece; }
-            set { SetProperty(ref _isNewPiece, value); }
+            get { return isNewPiece; }
+            set { SetProperty(ref isNewPiece, value); }
         }
 
-        bool _isNewCapture;
+        bool isNewCapture;
         public bool IsNewCapture
         {
-            get { return _isNewCapture; }
-            set { SetProperty(ref _isNewCapture, value); }
+            get { return isNewCapture; }
+            set { SetProperty(ref isNewCapture, value); }
         }
 
         public void RaiseMultiplePropertiesChanged()

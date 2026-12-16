@@ -246,7 +246,7 @@
                         Margin="10,30,0,5"
                         HorizontalAlignment="Left"
                         Command="{Binding LaunchUrlCommand}"
-                        CommandParameter="http://www.playgo.to/iwtg/en/"
+                        CommandParameter="https://www.agfgo.org/learn-and-play"
                         Content="Learn To Play Go"
                         FontSize="14" />
                 <Button Grid.Row="12"

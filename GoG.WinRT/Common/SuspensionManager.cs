@@ -20,7 +20,7 @@ namespace GoG.WinRT.Common
     internal sealed class SuspensionManager
     {
         private static Dictionary<string, object> _sessionState = new Dictionary<string, object>();
-        private static List<Type> _knownTypes = new List<Type>();
+        private static List<Type> _knownTypes = [];
         private const string sessionStateFilename = "_sessionState.xml";
 
         /// <summary>
@@ -132,7 +132,7 @@ namespace GoG.WinRT.Common
             DependencyProperty.RegisterAttached("_FrameSessionStateKey", typeof(String), typeof(SuspensionManager), null);
         private static DependencyProperty FrameSessionStateProperty =
             DependencyProperty.RegisterAttached("_FrameSessionState", typeof(Dictionary<String, Object>), typeof(SuspensionManager), null);
-        private static List<WeakReference<Frame>> _registeredFrames = new List<WeakReference<Frame>>();
+        private static List<WeakReference<Frame>> _registeredFrames = [];
 
         /// <summary>
         /// Registers a <see cref="Frame"/> instance to allow its navigation history to be saved to

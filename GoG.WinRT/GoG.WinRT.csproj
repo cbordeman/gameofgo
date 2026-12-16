@@ -12,7 +12,8 @@
     <DefaultLanguage>en-US</DefaultLanguage>
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{A5A43C5B-DE2A-4C0C-9213-0A381AF9435A};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
-    <PackageCertificateKeyFile>GoG.WinRT_StoreKey.pfx</PackageCertificateKeyFile>
+    <!--    <PackageCertificateKeyFile>GoG.WinRT_StoreKey.pfx</PackageCertificateKeyFile>-->
+    <!--    <PackageCertificateThumbprint>C112FBF838A7D23EFBAB8876FEAB2E3BF7FE5E30</PackageCertificateThumbprint>-->
     <SccProjectName>SAK</SccProjectName>
     <SccLocalPath>SAK</SccLocalPath>
     <SccAuxPath>SAK</SccAuxPath>
@@ -26,8 +27,10 @@
     <AppxAutoIncrementPackageRevision>True</AppxAutoIncrementPackageRevision>
     <AppxBundle>Always</AppxBundle>
     <AppxBundlePlatforms>x64</AppxBundlePlatforms>
-    <PackageCertificateThumbprint>C112FBF838A7D23EFBAB8876FEAB2E3BF7FE5E30</PackageCertificateThumbprint>
     <RuntimeIdentifiers>win10-arm;win10-arm-aot;win10-x86;win10-x86-aot;win10-x64;win10-x64-aot</RuntimeIdentifiers>
+    <LangVersion>default</LangVersion>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>MyStoreKey.pfx.snk</AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|ARM'">
     <DebugSymbols>true</DebugSymbols>
@@ -162,6 +165,7 @@
     <AppxManifest Include="Package.appxmanifest">
       <SubType>Designer</SubType>
     </AppxManifest>
+    <None Include="MyStoreKey.pfx.snk" />
     <None Include="packages.config" />
     <None Include="Properties\DataSources\GoG.Infrastructure.Services.Engine.GoGameStateResponse.datasource" />
     <None Include="Properties\DataSources\GoG.Infrastructure.Services.Engine.GoHintResponse.datasource" />

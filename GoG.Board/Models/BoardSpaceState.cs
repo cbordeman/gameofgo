@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace GoG.Board.Models
+﻿namespace GoG.Board.Models
 {
     /// <summary>
     /// Defines values that indicate the visual state of a board space.
