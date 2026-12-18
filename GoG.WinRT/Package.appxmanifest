@@ -1,9 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest" IgnorableNamespaces="uap mp">
   <Dependencies>
-    <TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.10586.0" MaxVersionTested="10.0.10586.0" />
+    <TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.17763.0" MaxVersionTested="10.0.17763.0" />
   </Dependencies>
-  <Identity Name="53013ChrisBordeman.TheGameofGo" Publisher="CN=cbord" Version="2.3.0.0" />
+	<Identity Name="53013ChrisBordeman.TheGameofGo" Publisher="CN=CE39242E-0F00-4A15-BC91-FA48F5E341F6" Version="2.4.5.0" />
   <mp:PhoneIdentity PhoneProductId="88a0620b-56cd-4f6d-bbe7-5e7747d0a803" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
   <Properties>
     <DisplayName>The Game of Go</DisplayName>

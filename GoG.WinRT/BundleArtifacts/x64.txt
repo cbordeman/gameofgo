@@ -1,4 +1,0 @@
-MainPackage=F:\Src\gameofgo\GoG.WinRT\bin\x64\Debug\GoG.WinRT_2.3.0.0_x64_Debug.msix
-SymbolPackage=F:\Src\gameofgo\GoG.WinRT\obj\x64\Debug\Symbols\GoG.WinRT_2.3.0.0_x64_Debug.appxsym
-ResourcePack=F:\Src\gameofgo\GoG.WinRT\bin\x64\Debug\GoG.WinRT_2.3.0.0_scale-140.msix
-ResourcePack=F:\Src\gameofgo\GoG.WinRT\bin\x64\Debug\GoG.WinRT_2.3.0.0_scale-180.msix
