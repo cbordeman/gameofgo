@@ -589,7 +589,7 @@ namespace GoG.WinRT.Services
                 code = GoResultCode.OtherEngineError;
             }
             else
-                result.Lines.Add(errorMessage);
+                result.Lines.Add(errorMessage); //
 
             throw new GoEngineException(code.Value, result.Lines.CombineStrings("\n"));
         }
