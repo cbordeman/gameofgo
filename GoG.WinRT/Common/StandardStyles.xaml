@@ -13,7 +13,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!-- Non-brush values that vary across themes -->
-
+    
     <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Default">
             <x:String x:Key="BackButtonGlyph">&#xE071;</x:String>
@@ -25,11 +25,8 @@
             <x:String x:Key="BackButtonSnappedGlyph">&#xE0C4;</x:String>
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
-
+    
     <x:String x:Key="ChevronGlyph">&#xE26B;</x:String>
-
-
-
 
     <!--the "check box" border when you have an item selected and mouse out of it-->
     <SolidColorBrush x:Key="ListViewItemSelectedBackgroundThemeBrush" Color="#000000"></SolidColorBrush>
@@ -102,6 +99,8 @@
     <!-- TextBlock styles -->
 
     <Style x:Key="BasicTextStyle" TargetType="TextBlock">
+        <Setter Property="IsTextScaleFactorEnabled" Value="False" />
+        <Setter Property="HighContrastAdjustment" Value="None" />
         <Setter Property="Foreground" Value="{StaticResource ApplicationForegroundThemeBrush}"/>
         <Setter Property="FontSize" Value="{StaticResource ControlContentThemeFontSize}"/>
         <Setter Property="FontFamily" Value="{StaticResource ContentControlThemeFontFamily}"/>
@@ -112,6 +111,12 @@
         <Setter Property="Typography.CaseSensitiveForms" Value="True"/>
     </Style>
 
+    <!-- For TextBlocks without an explicit Style property -->
+    <Style TargetType="TextBlock" BasedOn="{StaticResource BasicTextStyle}">
+        <Setter Property="IsTextScaleFactorEnabled" Value="False"/>
+        <Setter Property="HighContrastAdjustment" Value="None" />
+    </Style>
+    
     <Style x:Key="BaselineTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BasicTextStyle}">
         <Setter Property="LineHeight" Value="20"/>
         <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
@@ -165,6 +170,7 @@
     </Style>
 
     <Style x:Key="GroupHeaderTextStyle" TargetType="TextBlock">
+        <Setter Property="IsTextScaleFactorEnabled" Value="False"/>
         <Setter Property="FontFamily" Value="{StaticResource ContentControlThemeFontFamily}"/>
         <Setter Property="TextTrimming" Value="WordEllipsis"/>
         <Setter Property="TextWrapping" Value="NoWrap"/>
@@ -184,13 +190,21 @@
 
     <!-- Button styles -->
     
+    <Style x:Key="BaseButtonStyle" TargetType="ButtonBase">
+        <Setter Property="IsTextScaleFactorEnabled" Value="False"/>
+    </Style>
+    
+    <Style TargetType="ButtonBase" BasedOn="{StaticResource BaseButtonStyle}">
+    </Style>
+
+    
     <!--
         TextButtonStyle is used to style a Button using subheader-styled text with no other adornment.  There
         are two styles that are based on TextButtonStyle (TextPrimaryButtonStyle and TextSecondaryButtonStyle)
         which are used in the GroupedItemsPage as a group header and in the FileOpenPickerPage for triggering
         commands.
     -->
-    <Style x:Key="TextButtonStyle" TargetType="ButtonBase">
+    <Style x:Key="TextButtonStyle" TargetType="ButtonBase" BasedOn="{StaticResource BaseButtonStyle}">
         <Setter Property="MinWidth" Value="0"/>
         <Setter Property="MinHeight" Value="0"/>
         <Setter Property="Template">
@@ -287,7 +301,7 @@
         and should fit within the 40 pixel radius glyph provided.  16-point Segoe UI Symbol is used for content text 
         to simplify the use of glyphs from that font.  AutomationProperties.Name is used for the text below the glyph.
     -->
-    <Style x:Key="AppBarButtonStyle" TargetType="ButtonBase">
+    <Style x:Key="AppBarButtonStyle" TargetType="ButtonBase" BasedOn="{StaticResource BaseButtonStyle}">
         <Setter Property="Foreground" Value="{StaticResource AppBarItemForegroundThemeBrush}"/>
         <Setter Property="VerticalAlignment" Value="Stretch"/>
         <Setter Property="FontFamily" Value="Segoe UI Symbol"/>
@@ -1471,7 +1485,7 @@
     <Style x:Key="PageHeaderTextStyle" TargetType="TextBlock" BasedOn="{StaticResource HeaderTextStyle}">
         <Setter Property="TextWrapping" Value="NoWrap"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
-        <Setter Property="Margin" Value="0,0,30,40"/>
+        <Setter Property="Margin" Value="0,0,0,10"/>
     </Style>
 
     <Style x:Key="PageSubheaderTextStyle" TargetType="TextBlock" BasedOn="{StaticResource SubheaderTextStyle}">
@@ -1481,18 +1495,18 @@
     </Style>
 
     <Style x:Key="SnappedPageHeaderTextStyle" TargetType="TextBlock" BasedOn="{StaticResource PageSubheaderTextStyle}">
-        <Setter Property="Margin" Value="0,0,18,40"/>
+        <Setter Property="Margin" Value="0,10,10,20"/>
     </Style>
 
     <!--
         BackButtonStyle is used to style a Button for use in the title area of a page.  Margins appropriate for
         the conventional page layout are included as part of the style.
     -->
-    <Style x:Key="BackButtonStyle" TargetType="Button">
+    <Style x:Key="BackButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
         <Setter Property="MinWidth" Value="0"/>
         <!-- <Setter Property="Width" Value="48"/> -->
         <!-- <Setter Property="Height" Value="48"/> -->
-        <Setter Property="Margin" Value="36,0,36,36"/>
+        <Setter Property="Margin" Value="36,0,36,0"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="FontFamily" Value="Segoe UI Symbol"/>
         <Setter Property="FontWeight" Value="Normal"/>
@@ -1604,7 +1618,7 @@
         The obvious duplication here is necessary as the glyphs used in snapped are not merely smaller versions of the same
         glyph but are actually distinct.
     -->
-    <Style x:Key="SnappedBackButtonStyle" TargetType="Button">
+    <Style x:Key="SnappedBackButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
         <Setter Property="MinWidth" Value="0"/>
         <Setter Property="Margin" Value="20,0,0,0"/>
         <Setter Property="VerticalAlignment" Value="Bottom"/>

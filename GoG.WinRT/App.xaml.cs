@@ -80,6 +80,7 @@ namespace GoG.WinRT
                     //}
                 });
 
+            this.HighContrastAdjustment = ApplicationHighContrastAdjustment.None;
             this.InitializeComponent();
 
             this.UnhandledException += App_UnhandledException;

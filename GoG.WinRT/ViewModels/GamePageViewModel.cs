@@ -329,6 +329,8 @@ namespace GoG.WinRT.ViewModels
             if (!Pieces.ContainsKey(position))
                 return;
 
+            // Change now so no delay, but save original color
+            // so can revert if illegal.
             _savedColor = Pieces[position].Color;
             Pieces[position].Color = _players[WhoseTurn].Color;
             Pieces[position].RaiseMultiplePropertiesChanged();
@@ -338,6 +340,7 @@ namespace GoG.WinRT.ViewModels
             var move = new GoMove(MoveType.Normal,
                                   _players[WhoseTurn].Color,
                                   position);
+            // This can take a long time.
             GoMoveResponse resp = await DataRepository.PlayAsync(ActiveGame, move);
             IsBusy = false;
             MessageText = null;

@@ -34,7 +34,7 @@
                             Stretch="UniformToFill" />
             </Grid.Background>
             <Grid.RowDefinitions>
-                <RowDefinition Height="140" />
+                <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 

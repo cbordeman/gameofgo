@@ -1,2 +1,2 @@
-ResourcePack=F:\Src\gameofgo\GoG.WinRT\bin\ARM\Release\GoG.WinRT_2.4.5.0_scale-140.msix
-ResourcePack=F:\Src\gameofgo\GoG.WinRT\bin\ARM\Release\GoG.WinRT_2.4.5.0_scale-180.msix
+ResourcePack=F:\Src\gameofgo\GoG.WinRT\bin\x64\Debug\arm\GoG.WinRT\GoG.WinRT_2.4.5.0_scale-140.msix
+ResourcePack=F:\Src\gameofgo\GoG.WinRT\bin\x64\Debug\arm\GoG.WinRT\GoG.WinRT_2.4.5.0_scale-180.msix

@@ -55,13 +55,13 @@
         </Grid.Background>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" MinWidth="320" x:Name="LeftColumn"/>
-            <ColumnDefinition Width="20" x:Name="PadColumn" />
-            <ColumnDefinition Width="*" x:Name="RightColumn" />
+            <ColumnDefinition Width="10" x:Name="PadColumn" />
+            <ColumnDefinition Width="2*" x:Name="RightColumn" />
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="140" x:Name="TopRow" />
+            <RowDefinition Height="100" x:Name="TopRow" />
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="20" />
+            <RowDefinition Height="10" />
             <RowDefinition Height="*" x:Name="BottomRow" />
         </Grid.RowDefinitions>
 
