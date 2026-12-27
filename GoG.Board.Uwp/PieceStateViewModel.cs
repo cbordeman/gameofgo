@@ -1,9 +1,8 @@
-﻿using System;
-using FuegoLib;
-using GoG.Infrastructure.Engine;
+﻿using Common.Engine;
 using Microsoft.Practices.Prism.Mvvm;
+using System;
 
-namespace GoG.Board
+namespace GoG.Board.Uwp
 {
     public class PieceStateViewModel : ViewModel
     {

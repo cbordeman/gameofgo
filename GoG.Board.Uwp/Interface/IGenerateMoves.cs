@@ -1,7 +1,7 @@
-﻿using System;
-using GoG.Infrastructure.Engine;
+﻿using Common.Engine;
+using System;
 
-namespace GoG.Board.Interface
+namespace GoG.Board.Uwp.Interface
 {
     public interface IGenerateMoves
     {

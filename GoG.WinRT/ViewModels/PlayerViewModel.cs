@@ -1,4 +1,4 @@
-﻿using GoG.Infrastructure.Engine;
+﻿using Common.Engine;
 using Microsoft.Practices.Prism.Mvvm;
 
 namespace GoG.WinRT.ViewModels

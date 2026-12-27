@@ -1,7 +1,7 @@
 using System;
 using System.Threading.Tasks;
-using GoG.Infrastructure.Engine;
-using GoG.Infrastructure.Services.Engine;
+using Common.Engine;
+using Common.Services.Engine;
 
 
 namespace GoG.WinRT.Services

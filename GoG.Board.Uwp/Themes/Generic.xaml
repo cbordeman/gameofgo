@@ -1,11 +1,12 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:local="using:GoG.Board">
+                    xmlns:local="using:GoG.Board"
+                    xmlns:uwp="using:GoG.Board.Uwp">
 
-    <Style TargetType="local:GameBoard">
+    <Style TargetType="uwp:GameBoard">
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="local:GameBoard">
+                <ControlTemplate TargetType="uwp:GameBoard">
                     <Grid x:Name="TopGrid">
                         <!--<VisualStateManager.VisualStateGroups>
                             <VisualStateGroup x:Name="BoardStates">
@@ -101,10 +102,10 @@
         </Setter>
     </Style>
 
-    <Style TargetType="local:GamePiece">
+    <Style TargetType="uwp:GamePiece">
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="local:GamePiece">
+                <ControlTemplate TargetType="uwp:GamePiece">
                     <Grid Background="#01000000">
                         <VisualStateManager.VisualStateGroups>
                             <VisualStateGroup x:Name="States">

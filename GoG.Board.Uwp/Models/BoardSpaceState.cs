@@ -1,4 +1,4 @@
-﻿namespace GoG.Board.Models
+﻿namespace GoG.Board.Uwp.Models
 {
     /// <summary>
     /// Defines values that indicate the visual state of a board space.

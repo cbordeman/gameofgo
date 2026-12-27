@@ -1,26 +1,24 @@
-﻿using System.Collections.Generic;
-using System.Diagnostics;
-using System;
-using System.Globalization;
-using GoG.Infrastructure;
-using System.Linq;
-using System.Windows.Input;
-using Windows.UI.Xaml.Media.Animation;
-using Windows.Foundation;
+﻿using Windows.Foundation;
 using Windows.UI;
+using Windows.UI.Core;
 using Windows.UI.Text;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Input;
 using Windows.UI.Xaml.Media;
+using Windows.UI.Xaml.Media.Animation;
 using Windows.UI.Xaml.Shapes;
-using GoG.Board.Extensions;
-using System.Text;
+using GoG.Board.Uwp.Extensions;
+using System.Collections.Generic;
+using System;
+using System.Linq;
+using System.Windows.Input;
 using System.Threading.Tasks;
-using Windows.UI.Core;
-using GoG.Infrastructure.Engine;
+using System.Diagnostics;
+using Common;
+using Common.Engine;
 
-namespace GoG.Board
+namespace GoG.Board.Uwp
 {
     [TemplatePart(Name = "PART_GameCanvas", Type = typeof(Canvas))]
     public sealed class GameBoard : Control

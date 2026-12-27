@@ -1,4 +1,4 @@
-﻿using GoG.Infrastructure.Engine;
+﻿using Common.Engine;
 using GoG.WinRT.Services;
 using Microsoft.HockeyApp;
 using Microsoft.Practices.Prism.Mvvm;

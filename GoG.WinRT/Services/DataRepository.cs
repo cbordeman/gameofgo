@@ -4,10 +4,10 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.Threading.Tasks;
-using GoG.Infrastructure;
+using Common;
 using Microsoft.Practices.Prism.Mvvm.Interfaces;
-using GoG.Infrastructure.Engine;
-using GoG.Infrastructure.Services.Engine;
+using Common.Engine;
+using Common.Services.Engine;
 
 namespace GoG.WinRT.Services
 {

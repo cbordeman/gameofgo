@@ -10,8 +10,8 @@
     <ProjectGuid>{65123DBC-B6DB-419E-9934-A8727341977F}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>GoG.Board</RootNamespace>
-    <AssemblyName>GoG.Board</AssemblyName>
+    <RootNamespace>GoG.Board.Uwp</RootNamespace>
+    <AssemblyName>GoG.Board.Uwp</AssemblyName>
     <DefaultLanguage>en-US</DefaultLanguage>
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{A5A43C5B-DE2A-4C0C-9213-0A381AF9435A};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
@@ -27,6 +27,7 @@
     <UapDefaultAssetScale>100</UapDefaultAssetScale>
     <TargetFrameworkVersion />
     <RuntimeIdentifiers>win10-arm;win10-arm-aot;win10-x86;win10-x86-aot;win10-x64;win10-x64-aot</RuntimeIdentifiers>
+    <LangVersion>default</LangVersion>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|ARM'">
     <DebugSymbols>true</DebugSymbols>
@@ -124,13 +125,13 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Common\Common.csproj">
+      <Project>{3c567f23-d16e-45f6-84bb-1e0b84885629}</Project>
+      <Name>Common</Name>
+    </ProjectReference>
     <ProjectReference Include="..\FuegoUniversalComponent\FuegoUniversalComponent.vcxproj">
       <Project>{3e7497ac-b68f-4ee0-abb1-79874a897514}</Project>
       <Name>FuegoUniversalComponent</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\GoG.Infrastructure\GoG.Infrastructure.csproj">
-      <Project>{3ad812fc-0d05-4819-a902-a7202215b674}</Project>
-      <Name>GoG.Infrastructure</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

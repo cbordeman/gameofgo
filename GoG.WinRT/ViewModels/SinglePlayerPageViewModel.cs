@@ -2,8 +2,8 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using Windows.System;
-using GoG.Infrastructure.Engine;
-using GoG.Infrastructure.Services.Engine;
+using Common.Engine;
+using Common.Services.Engine;
 using Microsoft.Practices.Prism.Commands;
 using Microsoft.Practices.Prism.Mvvm;
 using Unity;

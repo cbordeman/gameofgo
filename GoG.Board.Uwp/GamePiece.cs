@@ -1,12 +1,8 @@
-﻿using System;
-using FuegoLib;
-using System.Diagnostics;
-using Windows.UI.Xaml;
+﻿using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Shapes;
-using GoG.Infrastructure.Engine;
+using Common.Engine;
 
-namespace GoG.Board
+namespace GoG.Board.Uwp
 {
     public sealed class GamePiece : Button
     {

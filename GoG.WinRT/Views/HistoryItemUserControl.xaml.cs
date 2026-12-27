@@ -1,7 +1,7 @@
 ﻿using FuegoLib;
 using GoG.WinRT.Common;
 using Windows.UI.Xaml;
-using GoG.Infrastructure.Engine;
+using Common.Engine;
 
 namespace GoG.WinRT.Views
 {

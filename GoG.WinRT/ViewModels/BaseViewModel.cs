@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Threading.Tasks;
 using Windows.UI.Core;
-using GoG.Infrastructure;
-using GoG.Infrastructure.Engine;
+using Common;
+using Common.Engine;
 using Microsoft.Practices.Prism.Mvvm;
 
 namespace GoG.WinRT.ViewModels

@@ -1,0 +1,39 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="ARM" />
+    <Platform Name="ARM64" />
+    <Platform Name="Mixed Platforms" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Clients/">
+    <Project Path="FuegoUniversalComponent/FuegoUniversalComponent.vcxproj" Id="3e7497ac-b68f-4ee0-abb1-79874a897514">
+      <Platform Solution="*|ARM64" Project="x64" />
+      <Platform Solution="*|Mixed Platforms" Project="x64" />
+    </Project>
+    <Project Path="GoG.Board.Uwp/GoG.Board.Uwp.csproj" Id="65123dbc-b6db-419e-9934-a8727341977f">
+      <Platform Solution="*|Any CPU" Project="x64" />
+      <Platform Solution="*|ARM" Project="ARM" />
+      <Platform Solution="*|ARM64" Project="x64" />
+      <Platform Solution="*|Mixed Platforms" Project="x64" />
+      <Platform Solution="*|x64" Project="x64" />
+      <Platform Solution="*|x86" Project="x86" />
+    </Project>
+    <Project Path="GoG.WinRT/GoG.WinRT.csproj" Id="364f2417-6567-4453-bcd5-d001020c27fa">
+      <Platform Solution="*|Any CPU" Project="x64" />
+      <Platform Solution="*|ARM" Project="ARM" />
+      <Platform Solution="*|ARM64" Project="x64" />
+      <Platform Solution="*|Mixed Platforms" Project="x64" />
+      <Platform Solution="*|x64" Project="x64" />
+      <Platform Solution="*|x86" Project="x64" />
+      <Build Solution="*|ARM64" Project="false" />
+      <Build Solution="*|x86" Project="false" />
+      <Deploy Solution="*|Any CPU" />
+      <Deploy Solution="*|ARM" />
+      <Deploy Solution="*|Mixed Platforms" />
+      <Deploy Solution="*|x64" />
+    </Project>
+  </Folder>
+  <Project Path="Common/Common.csproj" Id="3c567f23-d16e-45f6-84bb-1e0b84885629" />
+</Solution>
