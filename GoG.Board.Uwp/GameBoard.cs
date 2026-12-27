@@ -15,8 +15,8 @@ using System.Linq;
 using System.Windows.Input;
 using System.Threading.Tasks;
 using System.Diagnostics;
-using Common;
-using Common.Engine;
+using GoG.Common;
+using GoG.Common.Engine;
 
 namespace GoG.Board.Uwp
 {

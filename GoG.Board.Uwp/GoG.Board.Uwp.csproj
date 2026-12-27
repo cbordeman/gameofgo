@@ -125,13 +125,13 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Common\Common.csproj">
-      <Project>{3c567f23-d16e-45f6-84bb-1e0b84885629}</Project>
-      <Name>Common</Name>
-    </ProjectReference>
     <ProjectReference Include="..\FuegoUniversalComponent\FuegoUniversalComponent.vcxproj">
       <Project>{3e7497ac-b68f-4ee0-abb1-79874a897514}</Project>
       <Name>FuegoUniversalComponent</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\GoG.Common\GoG.Common.csproj">
+      <Project>{3bc6b860-802d-894a-794d-e3fa8f12cbd5}</Project>
+      <Name>GoG.Common</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

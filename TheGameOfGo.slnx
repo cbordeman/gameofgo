@@ -20,6 +20,7 @@
       <Platform Solution="*|x64" Project="x64" />
       <Platform Solution="*|x86" Project="x86" />
     </Project>
+    <Project Path="GoG.Common/GoG.Common.csproj" />
     <Project Path="GoG.WinRT/GoG.WinRT.csproj" Id="364f2417-6567-4453-bcd5-d001020c27fa">
       <Platform Solution="*|Any CPU" Project="x64" />
       <Platform Solution="*|ARM" Project="ARM" />
@@ -35,5 +36,7 @@
       <Deploy Solution="*|x64" />
     </Project>
   </Folder>
-  <Project Path="Common/Common.csproj" Id="3c567f23-d16e-45f6-84bb-1e0b84885629" />
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+  </Folder>
 </Solution>

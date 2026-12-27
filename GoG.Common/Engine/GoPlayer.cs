@@ -1,6 +1,4 @@
-﻿using System.Runtime.Serialization;
-
-namespace Common.Engine
+﻿namespace GoG.Common.Engine
 {
     public class GoPlayer
     {

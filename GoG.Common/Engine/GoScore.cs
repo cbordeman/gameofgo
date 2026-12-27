@@ -1,8 +1,6 @@
 ﻿using System.Diagnostics;
-using System.Globalization;
-using System.Runtime.Serialization;
 
-namespace Common.Engine
+namespace GoG.Common.Engine
 {
     /// <summary>
     /// Final score of a Go game, in relative terms. 

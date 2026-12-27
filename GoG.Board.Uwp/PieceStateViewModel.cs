@@ -1,4 +1,4 @@
-﻿using Common.Engine;
+﻿using GoG.Common.Engine;
 using Microsoft.Practices.Prism.Mvvm;
 using System;
 

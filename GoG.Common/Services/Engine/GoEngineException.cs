@@ -1,7 +1,7 @@
-﻿using Common.Engine;
-using System;
+﻿using System;
+using GoG.Common.Engine;
 
-namespace Common.Services.Engine
+namespace GoG.Common.Services.Engine
 {
     /// <summary>
     /// These exceptions are used inside the engine, _not_ transferred to the client.

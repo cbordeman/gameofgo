@@ -1,7 +1,6 @@
-﻿using System.Runtime.Serialization;
-using Common.Engine;
+﻿using GoG.Common.Engine;
 
-namespace Common.Services.Engine
+namespace GoG.Common.Services.Engine
 {
     /// <summary>
     /// Sent back to client after a move is made by the client or the server.

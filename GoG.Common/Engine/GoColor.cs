@@ -1,6 +1,4 @@
-﻿using System.Runtime.Serialization;
-
-namespace Common.Engine
+﻿namespace GoG.Common.Engine
 {
     /// <summary>
     /// Stone color.  Black always goes first, but White gets a scoring edge called "Komi".

@@ -1,9 +1,9 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
+using System.Text;
 
-namespace Common
+namespace GoG.Common
 {
-    using System.Linq;
-    using System.Text;
 
     public static class StringExtensions
     {

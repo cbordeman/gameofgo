@@ -1,6 +1,6 @@
-﻿using Common.Engine;
+﻿using GoG.Common.Engine;
 
-namespace Common.Services.Engine
+namespace GoG.Common.Services.Engine
 {
     /// <summary>
     /// Full game / board state to be sent to the client on request.

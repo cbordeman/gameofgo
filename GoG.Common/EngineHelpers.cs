@@ -1,8 +1,8 @@
-﻿using Common.Engine;
-using System;
+﻿using System;
 using System.Text;
+using GoG.Common.Engine;
 
-namespace Common
+namespace GoG.Common
 {
     public static class EngineHelpers
     {

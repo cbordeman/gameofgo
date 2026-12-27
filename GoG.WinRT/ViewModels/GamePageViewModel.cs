@@ -1,4 +1,4 @@
-﻿using Common;
+﻿using GoG.Common;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
@@ -7,8 +7,8 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using Windows.UI.Xaml.Navigation;
-using Common.Engine;
-using Common.Services.Engine;
+using GoG.Common.Engine;
+using GoG.Common.Services.Engine;
 using Microsoft.Practices.Prism.Commands;
 using Microsoft.Practices.Prism.Mvvm;
 using Unity;

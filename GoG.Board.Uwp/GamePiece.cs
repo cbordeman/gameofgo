@@ -1,6 +1,6 @@
 ﻿using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
-using Common.Engine;
+using GoG.Common.Engine;
 
 namespace GoG.Board.Uwp
 {

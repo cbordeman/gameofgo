@@ -1,8 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Runtime.Serialization;
 
-namespace Common.Engine
+namespace GoG.Common.Engine
 {
     /// <summary>
     /// Game state contains information about the game and previous moves.

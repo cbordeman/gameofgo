@@ -1,8 +1,6 @@
-﻿using System;
-using System.Runtime.Serialization;
-using Common.Engine;
+﻿using GoG.Common.Engine;
 
-namespace Common.Services.Engine
+namespace GoG.Common.Services.Engine
 {
     /// <summary>
     /// This is the basis for all responses to the client by IMultoGoEngine.

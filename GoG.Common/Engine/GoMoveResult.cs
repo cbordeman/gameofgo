@@ -1,8 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.Serialization;
 
-namespace Common.Engine
+namespace GoG.Common.Engine
 {
     /// <summary>
     /// This represents the result of a move.  This information is to be passed back to the client

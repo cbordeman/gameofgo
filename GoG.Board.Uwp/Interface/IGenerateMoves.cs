@@ -1,4 +1,4 @@
-﻿using Common.Engine;
+﻿using GoG.Common.Engine;
 using System;
 
 namespace GoG.Board.Uwp.Interface
