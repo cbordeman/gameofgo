@@ -59,27 +59,13 @@
             <ColumnDefinition Width="2*" x:Name="RightColumn" />
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="100" x:Name="TopRow" />
+            <RowDefinition Height="0" x:Name="TopRow" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="10" />
             <RowDefinition Height="*" x:Name="BottomRow" />
         </Grid.RowDefinitions>
 
-        <!--  Back button and page title  -->
-        <Grid>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <Button x:Name="backButton"
-                    Command="{Binding GoBackCommand}"
-                    Style="{StaticResource SnappedBackButtonStyle}" />
-            <TextBlock x:Name="pageTitle"
-                       Grid.Column="1"
-                       Style="{StaticResource SnappedPageHeaderTextStyle}"
-                       Text="Go" />
-        </Grid>
-
+        
         <!--Big board on right-->
         <ScrollViewer x:Name="BigBoardScrollViewer"
                       HorizontalAlignment="Stretch" 
@@ -147,9 +133,8 @@
             <TextBlock Margin="0,0,10,0"
                        Style="{StaticResource BasicTextStyle}"
                        VerticalAlignment="Center"
-                       FontSize="26"
                        Text="{Binding Player1.Name}"
-                       TextWrapping="Wrap" />
+                       TextWrapping="NoWrap" />
             <Ellipse Grid.Column="1"
                      x:Name="TopEllipse"
                      Width="40"
@@ -171,16 +156,14 @@
                        Style="{StaticResource BasicTextStyle}"
                        Margin="20,0,0,0"
                        VerticalAlignment="Center"
-                       FontSize="36"
                        Text="{Binding Player1.Prisoners}" />
 
             <TextBlock Grid.Row="1"
                        Style="{StaticResource BasicTextStyle}"
                        Margin="0,20,10,0"
                        VerticalAlignment="Center"
-                       FontSize="26"
                        Text="{Binding Player2.Name}"
-                       TextWrapping="Wrap" />
+                       TextWrapping="NoWrap" />
             <Ellipse Grid.Row="1"
                      Grid.Column="1"
                      x:Name="BottomEllipse"
@@ -204,7 +187,6 @@
                        Style="{StaticResource BasicTextStyle}"
                        Margin="20,20,0,0"
                        VerticalAlignment="Center"
-                       FontSize="36"
                        Text="{Binding Player2.Prisoners}" />
 
             <Grid Grid.Row="2"

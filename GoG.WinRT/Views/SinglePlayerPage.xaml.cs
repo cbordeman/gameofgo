@@ -3,6 +3,7 @@ using Windows.UI.ViewManagement;
 using Windows.UI.Xaml;
 using GoG.WinRT.ViewModels;
 using Windows.UI.Xaml.Controls;
+using GoG.WinRT.Common;
 
 namespace GoG.WinRT.Views
 {
@@ -20,19 +21,19 @@ namespace GoG.WinRT.Views
 
         private void OnSizeChanged(object sender, SizeChangedEventArgs sizeChangedEventArgs)
         {
-            if (sizeChangedEventArgs.NewSize.Width < 535)
+            if (AppTypography.IsSnapped)
             {
                 OptionsGrid.Margin = new Thickness(10,0,0,0);
 
-                BackButton.Style = Application.Current.Resources["SnappedBackButtonStyle"] as Style;
-                PageTitle.Style = Application.Current.Resources["SnappedPageHeaderTextStyle"] as Style;
+                //BackButton.Style = Application.Current.Resources["SnappedBackButtonStyle"] as Style;
+                //PageTitle.Style = Application.Current.Resources["SnappedPageHeaderTextStyle"] as Style;
             }
             else
             {
                 OptionsGrid.Margin = new Thickness(120, 0, 0, 0);
 
-                BackButton.Style = Application.Current.Resources["BackButtonStyle"] as Style;
-                PageTitle.Style = Application.Current.Resources["PageHeaderTextStyle"] as Style;
+                //BackButton.Style = Application.Current.Resources["BackButtonStyle"] as Style;
+                //PageTitle.Style = Application.Current.Resources["PageHeaderTextStyle"] as Style;
             }
         }
 

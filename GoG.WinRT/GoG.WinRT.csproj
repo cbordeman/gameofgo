@@ -115,9 +115,11 @@
     <Compile Include="Common\BindableBase.cs" />
     <Compile Include="Common\BooleanNegationConverter.cs" />
     <Compile Include="Common\BooleanToVisibilityConverter.cs" />
+    <Compile Include="Common\AppTypography.cs" />
     <Compile Include="Common\ICollectionViewEx.cs" />
     <Compile Include="Common\LayoutAwarePage.cs" />
     <Compile Include="Common\ListCollectionView.cs" />
+    <Compile Include="Common\ResponsiveText.cs" />
     <Compile Include="Common\RichTextColumns.cs" />
     <Compile Include="Common\SuspensionManager.cs" />
     <Compile Include="Converters.cs" />

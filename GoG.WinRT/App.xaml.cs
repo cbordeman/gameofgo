@@ -1,4 +1,5 @@
 ﻿using GoG.Common.Engine;
+using GoG.WinRT.Common;
 using GoG.WinRT.Services;
 using Microsoft.HockeyApp;
 using Microsoft.Practices.Prism.Mvvm;
@@ -7,14 +8,17 @@ using System.Threading.Tasks;
 using Unity;
 using Unity.Lifetime;
 using Windows.ApplicationModel.Activation;
+using Windows.UI.Core;
 using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Navigation;
 
 namespace GoG.WinRT
 {
     /// <summary>
     /// Provides application-specific behavior to supplement the default Application class.
     /// </summary>
-    sealed partial class App : MvvmAppBase
+    public sealed partial class App : MvvmAppBase
     {
         public App()
         {
@@ -88,7 +92,7 @@ namespace GoG.WinRT
             this.RequestedTheme = ApplicationTheme.Dark;
         }
 
-        private void App_UnhandledException(object sender, 
+        private void App_UnhandledException(object sender,
             Windows.UI.Xaml.UnhandledExceptionEventArgs e)
         {
             //e.Handled = true;
@@ -97,8 +101,8 @@ namespace GoG.WinRT
         }
 
         // New up the singleton container that will be used for type resolution in the app
-        readonly IUnityContainer container = new UnityContainer();
-        
+        private readonly IUnityContainer container = new UnityContainer();
+
         protected override void OnRegisterKnownTypesForSerialization()
         {
             base.OnRegisterKnownTypesForSerialization();
@@ -127,7 +131,39 @@ namespace GoG.WinRT
 
             base.OnLaunched(args);
 
+            SystemNavigationManager.GetForCurrentView().BackRequested += App_BackRequested;
+            Frame rootFrame = Window.Current.Content as Frame;
+            rootFrame.Navigated += RootFrame_Navigated;
+
+            Window.Current.SizeChanged += (s, e) =>
+            {
+                AppTypography.Instance.Adjust();
+            };
+
+
             //HockeyClient.Current.Configure();TrackEvent("Event1");
+        }
+
+        private void RootFrame_Navigated(object sender, NavigationEventArgs e)
+        {
+            Frame rootFrame = sender as Frame;
+
+            // Show the back button in the title bar if Frame can go back; otherwise, hide it
+            SystemNavigationManager.GetForCurrentView().AppViewBackButtonVisibility =
+                rootFrame.CanGoBack
+                    ? AppViewBackButtonVisibility.Visible
+                    : AppViewBackButtonVisibility.Collapsed;
+        }
+
+        private void App_BackRequested(object sender, BackRequestedEventArgs e)
+        {
+            Frame rootFrame = Window.Current.Content as Frame;
+
+            if (rootFrame != null && rootFrame.CanGoBack && !e.Handled)
+            {
+                e.Handled = true;
+                rootFrame.GoBack();
+            }
         }
 
         /// <summary>
@@ -146,7 +182,7 @@ namespace GoG.WinRT
                 NavigationService.Navigate("SinglePlayer", null);
         }
 
-        
+
 
         /// <summary>
         /// This is the place you initialize your services and set default factory or default resolver for the view model locator
@@ -165,7 +201,7 @@ namespace GoG.WinRT
             ViewModelLocationProvider.SetDefaultViewModelFactory((viewModelType) => container.Resolve(viewModelType));
 
         }
-        
+
         protected override object Resolve(Type type)
         {
             return container.Resolve(type);

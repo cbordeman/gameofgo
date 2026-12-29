@@ -38,22 +38,22 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <!--  Back button and page title  -->
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <Button x:Name="BackButton"
-                        Command="{Binding GoBackCommand}"
-                        Style="{StaticResource BackButtonStyle}" />
-                <TextBlock x:Name="PageTitle"
-                           Grid.Column="1"
-                           Style="{StaticResource PageHeaderTextStyle}"
-                           Text="The Game of Go" />
-            </Grid>
+      <!--  Back button and page title  -->
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Button x:Name="BackButton"
+            Command="{Binding GoBackCommand}"
+            Style="{StaticResource BackButtonStyle}" />
+        <TextBlock x:Name="PageTitle"
+               Grid.Column="1"
+               Style="{StaticResource PageHeaderTextStyle}"
+               Text="The Game of Go" />
+      </Grid>
 
-            <Grid Grid.Row="1"
+      <Grid Grid.Row="1"
                   Margin="120,0,0,0"
                   VerticalAlignment="Top"
                   x:Name="OptionsGrid">
