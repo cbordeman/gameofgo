@@ -26,13 +26,6 @@
     -->
     <ScrollViewer>
         <Grid Style="{StaticResource LayoutRootStyle}">
-            <Grid.Background>
-                <ImageBrush AlignmentX="Left"
-                            AlignmentY="Top"
-                            ImageSource="/Assets/game.jpg"
-                            Opacity=".4"
-                            Stretch="UniformToFill" />
-            </Grid.Background>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
