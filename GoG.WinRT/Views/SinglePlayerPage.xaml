@@ -229,6 +229,7 @@
           Text="{Binding Name, Mode=TwoWay}"
           TextChanged="NameTB_OnTextChanged" />
 
+        <!--Style="{StaticResource BaseButtonStyle}"-->
         <Button
           Grid.Row="10"
           Grid.Column="1"
@@ -237,8 +238,7 @@
           HorizontalAlignment="Left"
           VerticalAlignment="Center"
           Command="{Binding PlayCommand}"
-          Content="Go!"
-          FontSize="18" />
+          Content="Go!" />
 
         <!--  Bottom Buttons  -->
         <Button
@@ -250,7 +250,7 @@
           Command="{Binding LaunchUrlCommand}"
           CommandParameter="https://www.agfgo.org/learn-and-play"
           Content="Learn To Play Go"
-          FontSize="14" />
+          />
         <Button
           Grid.Row="12"
           Grid.Column="0"
@@ -260,7 +260,7 @@
           Command="{Binding LaunchUrlCommand}"
           CommandParameter="mailto:gameofgo@outlook.com"
           Content="Suggestions and Bugs"
-          FontSize="14" />
+          />
         <Button
           Grid.Row="13"
           Grid.Column="0"
@@ -270,7 +270,7 @@
           Command="{Binding LaunchUrlCommand}"
           CommandParameter="https://github.com/cbordeman/gameofgo"
           Content="Open Source Project"
-          FontSize="14" />
+          />
         <Button
           Grid.Row="14"
           Grid.Column="0"
@@ -280,7 +280,7 @@
           Command="{Binding LaunchUrlCommand}"
           CommandParameter="https://github.com/cbordeman/gameofgo/blob/master/Privacy%20Notice.md"
           Content="Privacy Statement"
-          FontSize="14" />
+          />
       </Grid>
 
       <Border

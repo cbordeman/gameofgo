@@ -94,7 +94,7 @@ namespace GoG.Board.Uwp
         //    CurrentPointerPosition = gameCoordinates;
         //}
 
-        static readonly Brush LineBrush = new SolidColorBrush(Colors.Black);
+        private static readonly Brush LineBrush = new SolidColorBrush(Colors.Black);
 
         public void DisplayMessageAnimation()
         {

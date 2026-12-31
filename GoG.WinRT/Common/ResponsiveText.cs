@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Controls.Primitives;
 
 namespace GoG.WinRT.Common;
 
@@ -19,10 +20,10 @@ public static class ResponsiveText
 
     private static void OnRoleChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        if (d == null) 
+        if (d == null)
             return;
 
-        if (e.NewValue is string role)
+        if (e.NewValue is string role && !string.IsNullOrEmpty(role))
         {
             ApplyFontSize(d, role);
 
@@ -37,13 +38,11 @@ public static class ResponsiveText
                 }
                 else
                     AppTypography.Instance.PropertyChanged -= handler;
-                
+
             };
 
             AppTypography.Instance.PropertyChanged += handler;
         }
-        //else
-        //    throw new ArgumentException($"{nameof(ResponsiveText)}.Role was empty.  Should be the name of a valid property on {nameof(AppTypography)}");
     }
 
     private static void ApplyFontSize(DependencyObject target, string role)
@@ -65,7 +64,7 @@ public static class ResponsiveText
                 break;
 
             default:
-                throw new ArgumentException($"{nameof(AppTypography)}.Role \"{ role}\" is not a valid property on {nameof(AppTypography)}");
+                throw new ArgumentException($"{nameof(AppTypography)}.Role \"{role}\" is not a valid property on {nameof(AppTypography)}");
         }
 
         // Set FontSize based on the underlying UWP element type

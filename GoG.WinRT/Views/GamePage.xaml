@@ -192,19 +192,20 @@
 
     <!--  Board  -->
     <ScrollViewer
+      x:Name="BoardScrollViewer"
       Grid.RowSpan="15"
       Grid.Column="1"
-      HorizontalContentAlignment="Stretch"
-      VerticalContentAlignment="Stretch"
-      HorizontalAlignment="Stretch"
-      VerticalAlignment="Stretch"
       HorizontalScrollBarVisibility="Visible"
-      MinZoomFactor="0.5"
-      VerticalScrollBarVisibility="Visible">
+      HorizontalScrollMode="Auto"
+      MinZoomFactor="1.0"
+      SizeChanged="BoardScrollViewer_SizeChanged"
+      VerticalScrollBarVisibility="Visible"
+      VerticalScrollMode="Auto"
+      ZoomMode="Enabled">
       <board:GameBoard
-        HorizontalAlignment="Stretch"
-        VerticalAlignment="Stretch"
         x:Name="Board"
+        HorizontalAlignment="Center"
+        VerticalAlignment="Center"
         BoardEdgeSize="{Binding BoardEdgeSize}"
         IsBusy="{Binding IsBusy}"
         MessageText="{Binding MessageText}"

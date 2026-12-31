@@ -27,6 +27,14 @@
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
 
+  <Style x:Key="BaseControlStyle" TargetType="Control">
+    <Setter Property="IsTextScaleFactorEnabled" Value="False" />
+
+    <!--  Binds against Typography.BodyFontSize  -->
+    <Setter Property="local:ResponsiveText.Role" Value="BodyFontSize" />
+
+  </Style>
+
   <x:String x:Key="ChevronGlyph">&#xE26B;</x:String>
 
   <!--  the "check box" border when you have an item selected and mouse out of it  -->
@@ -66,7 +74,10 @@
 
   <!--  RichTextBlock styles  -->
 
-  <Style x:Key="BasicRichTextStyle" TargetType="RichTextBlock">
+  <Style
+    x:Key="BasicRichTextStyle"
+    BasedOn="{StaticResource BaseControlStyle}"
+    TargetType="RichTextBlock">
     <Setter Property="Foreground" Value="{StaticResource ApplicationForegroundThemeBrush}" />
 
     <!--  Binds against Typography.BodyFontSize  -->
@@ -125,10 +136,7 @@
   </Style>
 
   <!--  For TextBlocks without an explicit Style property  -->
-  <Style BasedOn="{StaticResource BasicTextStyle}" TargetType="TextBlock">
-    <Setter Property="IsTextScaleFactorEnabled" Value="False" />
-    <Setter Property="HighContrastAdjustment" Value="None" />
-  </Style>
+  <Style BasedOn="{StaticResource BasicTextStyle}" TargetType="TextBlock" />
 
   <Style
     x:Key="HeaderTextStyle"
@@ -215,11 +223,13 @@
 
   <!--  Button styles  -->
 
-  <Style x:Key="BaseButtonStyle" TargetType="ButtonBase">
-    <Setter Property="IsTextScaleFactorEnabled" Value="False" />
-  </Style>
+  <Style
+    x:Key="BaseButtonStyle"
+    BasedOn="{StaticResource BaseControlStyle}"
+    TargetType="ButtonBase" />
 
   <Style BasedOn="{StaticResource BaseButtonStyle}" TargetType="ButtonBase" />
+  <Style BasedOn="{StaticResource BaseButtonStyle}" TargetType="Button" />
 
 
   <!--
@@ -232,6 +242,7 @@
     x:Key="TextButtonStyle"
     BasedOn="{StaticResource BaseButtonStyle}"
     TargetType="ButtonBase">
+
     <Setter Property="MinWidth" Value="0" />
     <Setter Property="MinHeight" Value="0" />
     <Setter Property="Template">
@@ -1595,12 +1606,14 @@
     BasedOn="{StaticResource BaseButtonStyle}"
     TargetType="Button">
     <Setter Property="MinWidth" Value="0" />
-    <!-- <Setter Property="Width" Value="48"/> -->
-    <!-- <Setter Property="Height" Value="48"/> -->
     <Setter Property="Margin" Value="36,0,36,0" />
     <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="FontFamily" Value="Segoe UI Symbol" />
     <Setter Property="FontWeight" Value="Normal" />
+
+    <!--  Removes Binding  -->
+    <Setter Property="local:ResponsiveText.Role" Value="" />
+
     <Setter Property="FontSize" Value="56" />
     <Setter Property="AutomationProperties.AutomationId" Value="BackButton" />
     <Setter Property="AutomationProperties.Name" Value="Back" />
@@ -1712,6 +1725,10 @@
     x:Key="PortraitBackButtonStyle"
     BasedOn="{StaticResource BackButtonStyle}"
     TargetType="Button">
+
+    <!--  Removes Binding  -->
+    <Setter Property="local:ResponsiveText.Role" Value="" />
+
     <Setter Property="Margin" Value="26,0,26,36" />
   </Style>
 
@@ -1726,6 +1743,10 @@
     x:Key="SnappedBackButtonStyle"
     BasedOn="{StaticResource BaseButtonStyle}"
     TargetType="Button">
+
+    <!--  Removes Binding  -->
+    <Setter Property="local:ResponsiveText.Role" Value="" />
+
     <Setter Property="MinWidth" Value="0" />
     <Setter Property="Margin" Value="0,0,0,0" />
     <Setter Property="VerticalAlignment" Value="Center" />
