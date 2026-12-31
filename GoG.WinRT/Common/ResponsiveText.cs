@@ -57,9 +57,11 @@ public static class ResponsiveText
             case nameof(AppTypography.SubheaderFontSize):
                 newSize = AppTypography.Instance.SubheaderFontSize;
                 break;
-
             case nameof(AppTypography.BodyFontSize):
                 newSize = AppTypography.Instance.BodyFontSize;
+                break;
+            case nameof(AppTypography.CaptionFontSize):
+                newSize = AppTypography.Instance.CaptionFontSize;
                 break;
 
             default:

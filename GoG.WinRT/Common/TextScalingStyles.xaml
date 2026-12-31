@@ -1,24 +1,22 @@
-﻿<ResourceDictionary
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- ~1~ Covers all standard controls (Button, TextBox, CheckBox, ComboBox, etc.) @1@ -->
-    <!-- <Style TargetType="Control"> -->
-    <!--     <Setter Property="IsTextScaleFactorEnabled" Value="False" /> -->
-    <!-- </Style> -->
-    <!-- -->
-    <!-- ~1~ Covers standalone TextBlocks @1@ -->
-    <!-- <Style TargetType="TextBlock"> -->
-    <!--     <Setter Property="IsTextScaleFactorEnabled" Value="False" /> -->
-    <!-- </Style> -->
-    <!-- -->
-    <!-- ~1~ Covers RichTextBlocks @1@ -->
-    <!-- <Style TargetType="RichTextBlock"> -->
-    <!--     <Setter Property="IsTextScaleFactorEnabled" Value="False" /> -->
-    <!-- </Style> -->
-    <!-- -->
-    <!-- ~1~ Covers FontIcons (including those inside NavigationView/AppBarButtons) @1@ -->
-    <!-- <Style TargetType="FontIcon"> -->
-    <!--     <Setter Property="IsTextScaleFactorEnabled" Value="False" /> -->
-    <!-- </Style> -->
+  <!--  ~1~ Covers all standard controls (Button, TextBox, CheckBox, ComboBox, etc.) @1@  -->
+  <!-- <Style TargetType="Control"> -->
+  <!--     <Setter Property="IsTextScaleFactorEnabled" Value="False" /> -->
+  <!-- </Style> -->
+  <!--    -->
+  <!--  ~1~ Covers standalone TextBlocks @1@  -->
+  <!-- <Style TargetType="TextBlock"> -->
+  <!--     <Setter Property="IsTextScaleFactorEnabled" Value="False" /> -->
+  <!-- </Style> -->
+  <!--    -->
+  <!--  ~1~ Covers RichTextBlocks @1@  -->
+  <!-- <Style TargetType="RichTextBlock"> -->
+  <!--     <Setter Property="IsTextScaleFactorEnabled" Value="False" /> -->
+  <!-- </Style> -->
+  <!--    -->
+  <!--  ~1~ Covers FontIcons (including those inside NavigationView/AppBarButtons) @1@  -->
+  <!-- <Style TargetType="FontIcon"> -->
+  <!--     <Setter Property="IsTextScaleFactorEnabled" Value="False" /> -->
+  <!-- </Style> -->
 </ResourceDictionary>

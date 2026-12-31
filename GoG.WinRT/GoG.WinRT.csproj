@@ -116,11 +116,13 @@
     <Compile Include="Common\BooleanNegationConverter.cs" />
     <Compile Include="Common\BooleanToVisibilityConverter.cs" />
     <Compile Include="Common\AppTypography.cs" />
+    <Compile Include="Common\GoColorToBrushConverter.cs" />
     <Compile Include="Common\ICollectionViewEx.cs" />
     <Compile Include="Common\LayoutAwarePage.cs" />
     <Compile Include="Common\ListCollectionView.cs" />
     <Compile Include="Common\ResponsiveText.cs" />
     <Compile Include="Common\RichTextColumns.cs" />
+    <Compile Include="Common\StoryboardHelper.cs" />
     <Compile Include="Common\SuspensionManager.cs" />
     <Compile Include="Converters.cs" />
     <Compile Include="Enums.cs" />
@@ -240,11 +242,17 @@
     <PackageReference Include="CommunityToolkit.Uwp.Controls.Primitives">
       <Version>8.3.261208</Version>
     </PackageReference>
+    <PackageReference Include="CommunityToolkit.Uwp.Helpers">
+      <Version>8.3.261208</Version>
+    </PackageReference>
     <PackageReference Include="HockeySDK.UWP">
       <Version>4.1.6</Version>
     </PackageReference>
     <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform">
       <Version>6.2.14</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Uwp.Managed">
+      <Version>3.0.1</Version>
     </PackageReference>
     <PackageReference Include="Prism.StoreApps">
       <Version>2.0.0</Version>

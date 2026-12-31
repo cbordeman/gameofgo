@@ -13,28 +13,33 @@ public class AppTypography : ViewModel
     private const double NonSnappedHeaderFontSize = 56;
     private const double SnappedHeaderFontSize = 28;
 
-    private const double NonSnappedSubheaderFontSize = 32;
-    private const double SnappedSubheaderFontSize = 20;
+    private const double NonSnappedSubheaderFontSize = 23;
+    private const double SnappedSubheaderFontSize = 17;
 
-    private const double NonSnappedBodyFontSize = 24;
-    private const double SnappedBodyFontSize = 18;
+    private const double NonSnappedBodyFontSize = 20;
+    private const double SnappedBodyFontSize = 15;
+
+    private const double NonSnappedCaptionFontSize = 14;
+    private const double SnappedCaptionFontSize = 12;
+
 
     public void Adjust()
     {
         if (Instance != null)
         {
-            //if (IsSnapped)
-            if (Window.Current.Bounds.Width < 535)
+            if (IsSnapped)
             {
                 Instance.HeaderFontSize = SnappedHeaderFontSize;
                 Instance.SubheaderFontSize = SnappedSubheaderFontSize;
                 Instance.BodyFontSize = SnappedBodyFontSize;
+                Instance.CaptionFontSize = SnappedCaptionFontSize;
             }
             else
             {
                 Instance.HeaderFontSize = NonSnappedHeaderFontSize;
                 Instance.SubheaderFontSize = NonSnappedSubheaderFontSize;
                 Instance.BodyFontSize = NonSnappedBodyFontSize;
+                Instance.CaptionFontSize = NonSnappedCaptionFontSize;
             }
         }
         else
@@ -83,5 +88,18 @@ public class AppTypography : ViewModel
         }
     }
 
-    
+    private double captionFontSize = SnappedCaptionFontSize;
+    public double CaptionFontSize
+    {
+        get => captionFontSize;
+        set
+        {
+            if (captionFontSize != value)
+            {
+                captionFontSize = value;
+                OnPropertyChanged(nameof(CaptionFontSize));
+            }
+        }
+    }
+
 }
