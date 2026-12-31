@@ -35,7 +35,7 @@ public sealed partial class GamePage
     //    //{
     //    //    _viewModel.PropertyChanged += ViewModelOnPropertyChanged;
 
-    //    //    AdjustToVm(nameof(GamePageViewModel.WhoseTurn));
+        _viewModel = DataContext as GamePageViewModel;
     //    //    AdjustToVm(nameof(GamePageViewModel.MessageText));
     //    //}
     //}
