@@ -116,6 +116,7 @@
     <Compile Include="Common\BooleanNegationConverter.cs" />
     <Compile Include="Common\BooleanToVisibilityConverter.cs" />
     <Compile Include="Common\AppTypography.cs" />
+    <Compile Include="Common\GoColorToBorderConverter.cs" />
     <Compile Include="Common\GoColorToBrushConverter.cs" />
     <Compile Include="Common\ICollectionViewEx.cs" />
     <Compile Include="Common\LayoutAwarePage.cs" />

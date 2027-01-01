@@ -21,9 +21,7 @@ public class GamePageViewModel : PageViewModel
     #region Ctor
     public GamePageViewModel(IUnityContainer c)
         : base(c)
-    {
-        BlackSide = new(GoColor.Black);
-        WhiteSide = new(GoColor.White);
+    {        
     }
     #endregion Ctor
 
@@ -41,16 +39,6 @@ public class GamePageViewModel : PageViewModel
 
     #region Properties
 
-    public SideViewModel BlackSide
-    {
-        get; set => SetProperty(ref field, value);
-    }
-
-    public SideViewModel WhiteSide
-    {
-        get; set => SetProperty(ref field, value);
-    }
-
     #region MessageText
     private string _messageText;
     public string MessageText
@@ -61,20 +49,7 @@ public class GamePageViewModel : PageViewModel
             if (_messageText == value)
                 return;
 
-            _messageText = value; OnPropertyChanged("MessageText");
-
-            //if (!String.IsNullOrEmpty(MessageText))
-            //{
-            //    var e = DisplayMessageEvent;
-            //    if (e != null)
-            //        e(this, null);
-            //}
-            //else
-            //{
-            //    var e = HideMessageEvent;
-            //    if (e != null)
-            //        e(this, null);
-            //}
+            _messageText = value; OnPropertyChanged(nameof(MessageText));
         }
     }
     #endregion Message
@@ -152,6 +127,9 @@ public class GamePageViewModel : PageViewModel
         {
             SetProperty(ref _whoseTurn, value);
             CurrentTurnColor = _players[_whoseTurn].Color;
+            Player1.IsActive = value == 0;
+            Player2.IsActive = value == 1;
+
             OnPropertyChanged(nameof(WhoseTurn));
         }
     }
@@ -996,32 +974,4 @@ public class GamePageViewModel : PageViewModel
     }
 
     #endregion Private
-}
-
-public class SideViewModel : BaseViewModel
-{
-    public SideViewModel(GoColor goColor)
-    {
-        GoColor = goColor;
-    }
-
-    public string Name
-    {
-        get; set => SetProperty(ref field, value);
-    }
-
-    public int Prisoners
-    {
-        get; set => SetProperty(ref field, value);
-    }
-
-    public GoColor GoColor
-    {
-        get; set => SetProperty(ref field, value);
-    }
-
-    public bool IsActive
-    {
-        get; set => SetProperty(ref field, value);
-    }
 }

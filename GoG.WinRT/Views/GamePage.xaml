@@ -21,88 +21,100 @@
   <Page.Resources>
     <winRt:GoColorToColorConverter x:Key="GoColorToColorConverter" />
     <common:GoColorToBrushConverter x:Key="GoColorToBrushConverter" />
+    <common:GoColorToBorderConverter x:Key="GoColorToBorderConverter" />
     <winRt:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
 
     <!--  The info/controls for a player  -->
-    <DataTemplate x:Key="PlayerControlDataTemplate" x:DataType="viewModels:SideViewModel">
-      <Grid Margin="0,10,0,10">
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition />
-          <ColumnDefinition Width="Auto" />
-          <ColumnDefinition Width="Auto" />
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-          <RowDefinition Height="Auto" />
-          <RowDefinition Height="Auto" />
-          <!--<RowDefinition Height="*" />-->
-        </Grid.RowDefinitions>
+    <DataTemplate x:Key="PlayerControlDataTemplate" x:DataType="viewModels:PlayerViewModel">
+      <Border
+        Margin="0,0,0,10"
+        Padding="5,0,0,3"
+        BorderBrush="White"
+        BorderThickness="2"
+        CornerRadius="1">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <!--<RowDefinition Height="*" />-->
+          </Grid.RowDefinitions>
 
-        <Grid.Resources>
-          <Storyboard
-            x:Name="BounceAnimation"
-            AutoReverse="True"
-            RepeatBehavior="Forever">
-            <DoubleAnimation
+          <Grid.Resources>
+            <Storyboard
+              x:Name="BounceAnimation"
               AutoReverse="True"
-              RepeatBehavior="Forever"
-              Storyboard.TargetName="BouncyEllipse"
-              Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
-              From="0"
-              To="-6"
-              Duration="00:00:0.4">
-              <DoubleAnimation.EasingFunction>
-                <QuadraticEase EasingMode="EaseOut" />
-              </DoubleAnimation.EasingFunction>
-            </DoubleAnimation>
-          </Storyboard>
-        </Grid.Resources>
+              RepeatBehavior="Forever">
+              <DoubleAnimation
+                AutoReverse="True"
+                RepeatBehavior="Forever"
+                Storyboard.TargetName="BouncyEllipse"
+                Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                From="0"
+                To="-6"
+                Duration="00:00:0.4">
+                <DoubleAnimation.EasingFunction>
+                  <QuadraticEase EasingMode="EaseOut" />
+                </DoubleAnimation.EasingFunction>
+              </DoubleAnimation>
+            </Storyboard>
+          </Grid.Resources>
 
-        <!--  top labels  -->
-        <TextBlock
-          Grid.Column="2"
-          Margin="0,0,10,0"
-          HorizontalAlignment="Center"
-          VerticalAlignment="Center"
-          Style="{StaticResource CaptionTextStyle}"
-          Text="Prisoners"
-          TextWrapping="NoWrap" />
+          <!--  top labels  -->
+          <TextBlock
+            Grid.Column="2"
+            Margin="0,0,10,0"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Style="{StaticResource CaptionTextStyle}"
+            Text="Prisoners"
+            TextWrapping="NoWrap" />
 
-        <!--  Player Name  -->
-        <TextBlock
-          Grid.Row="1"
-          Margin="0,0,5,0"
-          HorizontalAlignment="Left"
-          VerticalAlignment="Center"
-          Style="{StaticResource BasicTextStyle}"
-          Text="{x:Bind Name}"
-          TextWrapping="NoWrap" />
+          <!--  Player Name  -->
+          <TextBlock
+            Grid.Row="1"
+            Margin="0,0,5,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Center"
+            Style="{StaticResource SubheaderTextStyle}"
+            Text="{x:Bind Name}"
+            TextWrapping="NoWrap" />
 
-        <!--  Bouncy Piece  -->
-        <Ellipse
-          Name="BouncyEllipse"
-          Grid.Column="1"
-          Width="40"
-          Height="40"
-          Margin="10,0,0,0"
-          HorizontalAlignment="Left"
-          VerticalAlignment="Center"
-          common:StoryboardHelper.AStoryboard="{StaticResource BounceAnimation}"
-          common:StoryboardHelper.IsPlaying="{x:Bind IsActive, Mode=OneWay}"
-          Fill="{x:Bind GoColor, Mode=OneTime, Converter={StaticResource GoColorToBrushConverter}}">
-          <Ellipse.RenderTransform>
-            <TranslateTransform />
-          </Ellipse.RenderTransform>
+          <!--  Bouncy Piece  -->
+          <Ellipse
+            Name="BouncyEllipse"
+            Grid.Row="1"
+            Grid.Column="1"
+            Width="40"
+            Height="40"
+            Margin="10,0,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Center"
+            common:StoryboardHelper.AStoryboard="{StaticResource BounceAnimation}"
+            common:StoryboardHelper.IsPlaying="{x:Bind IsActive, Mode=OneWay}"
+            Fill="{x:Bind Color, Mode=OneTime, Converter={StaticResource GoColorToBrushConverter}}"
+            Stroke="{x:Bind Color, Converter={StaticResource GoColorToBorderConverter}}"
+            StrokeThickness="2">
+            <Ellipse.RenderTransform>
+              <TranslateTransform />
+            </Ellipse.RenderTransform>
 
-        </Ellipse>
+          </Ellipse>
 
-        <!--  Prisoner count  -->
-        <TextBlock
-          Grid.Column="2"
-          Margin="20,0,0,0"
-          VerticalAlignment="Center"
-          Style="{StaticResource BasicTextStyle}"
-          Text="{x:Bind Prisoners}" />
-      </Grid>
+          <!--  Prisoner count  -->
+          <TextBlock
+            Grid.Row="1"
+            Grid.Column="2"
+            Margin="20,0,0,0"
+            VerticalAlignment="Center"
+            Style="{StaticResource SubheaderTextStyle}"
+            Text="{x:Bind Prisoners}" />
+        </Grid>
+      </Border>
     </DataTemplate>
 
   </Page.Resources>
@@ -121,7 +133,7 @@
     </Grid.RowDefinitions>
 
     <!--  Back button and page title across the top  -->
-    <Grid x:Name="TitleGrid" Margin="10,10,0,20">
+    <Grid x:Name="TitleGrid" Margin="10,10,0,10">
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="Auto" />
         <ColumnDefinition Width="*" />
@@ -141,7 +153,7 @@
     <ContentControl
       x:Name="BlackStuff"
       Grid.Row="1"
-      Content="{Binding BlackSide}"
+      Content="{Binding Player1}"
       ContentTemplate="{StaticResource PlayerControlDataTemplate}" />
     <ContentControl />
 
@@ -151,23 +163,28 @@
       x:Name="PlayButtons"
       Grid.Row="2"
       Grid.Column="0"
-      Margin="0,10,0,10"
       Orientation="Horizontal">
+      <StackPanel Orientation="Horizontal">
+        <Button
+          Command="{Binding GetHintCommand}"
+          Content="Hint"
+          IsTabStop="False" />
+        <Button
+          Margin="5,0,0,0"
+          Command="{Binding UndoCommand}"
+          Content="Undo"
+          IsTabStop="False" />
+        <Button
+          Margin="5,0,0,0"
+          Command="{Binding PassCommand}"
+          Content="Pass"
+          IsTabStop="False" />
+      </StackPanel>
+
       <Button
-        Command="{Binding GetHintCommand}"
-        Content="Hint"
-        IsTabStop="False" />
-      <Button
-        Margin="3,0,0,0"
-        Command="{Binding UndoCommand}"
-        Content="Undo"
-        IsTabStop="False" />
-      <Button
-        Command="{Binding PassCommand}"
-        Content="Pass"
-        IsTabStop="False" />
-      <Button
-        Margin="3,0,0,0"
+        Grid.Column="2"
+        Margin="5,0,0,0"
+        HorizontalAlignment="Right"
         Command="{Binding ResignCommand}"
         Content="Resign"
         IsTabStop="False" />
@@ -218,7 +235,7 @@
       x:Name="WhiteStuff"
       Grid.Row="1"
       Grid.Column="2"
-      Content="{Binding WhiteSide}"
+      Content="{Binding Player2}"
       ContentTemplate="{StaticResource PlayerControlDataTemplate}" />
     <ContentControl />
 

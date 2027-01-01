@@ -35,6 +35,7 @@
 
   </Style>
 
+
   <x:String x:Key="ChevronGlyph">&#xE26B;</x:String>
 
   <!--  the "check box" border when you have an item selected and mouse out of it  -->
@@ -116,6 +117,10 @@
     TargetType="RichTextBlock">
     <Setter Property="FontWeight" Value="SemiLight" />
   </Style>
+
+  <Style BasedOn="{StaticResource BaseControlStyle}" TargetType="TextBox" />
+  <Style BasedOn="{StaticResource BaseControlStyle}" TargetType="CheckBox" />
+  <Style BasedOn="{StaticResource BaseControlStyle}" TargetType="ComboBox" />
 
   <!--  TextBlock styles  -->
 

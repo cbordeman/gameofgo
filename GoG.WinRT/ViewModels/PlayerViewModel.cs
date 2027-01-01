@@ -7,11 +7,11 @@ namespace GoG.WinRT.ViewModels
     {
         public PlayerViewModel(GoPlayer p, GoColor color)
         {
-            _color = color;
-            _name = p.Name;
-            _playerType = p.PlayerType;
-            _level = p.Level;
-            _score = p.Score;
+            Color = color;
+            Name = p.Name;
+            PlayerType = p.PlayerType;
+            Level = p.Level;
+            Score = p.Score;
         }
 
         #region MoveCount
@@ -23,48 +23,39 @@ namespace GoG.WinRT.ViewModels
         }
         #endregion MoveCount
 
-        private string _name;
         public string Name
         {
-            get { return _name; }
-            set { SetProperty(ref _name, value); }
+            get; set => SetProperty(ref field, value);
         }
 
-        private PlayerType _playerType;
         public PlayerType PlayerType
         {
-            get { return _playerType; }
-            set { SetProperty(ref _playerType, value); }
+            get; set => SetProperty(ref field, value);
         }
 
-        private int _level;
         public int Level
         {
-            get { return _level; }
-            set { SetProperty(ref _level, value); }
+            get; set => SetProperty(ref field, value);
         }
 
-        private GoColor _color;
         public GoColor Color
         {
-            get { return _color; }
-            set { SetProperty(ref _color, value); }
+            get; set => SetProperty(ref field, value);
         }
 
-        private decimal _score = 0;
         public decimal Score
         {
-            get { return _score; }
-            set { SetProperty(ref _score, value); }
+            get; set => SetProperty(ref field, value);
         }
 
-        private int _prisoners = 0;
         public int Prisoners
         {
-            get { return _prisoners; }
-            set { SetProperty(ref _prisoners, value); }
+            get; set => SetProperty(ref field, value);
         }
 
-
+        public bool IsActive
+        {
+            get; set => SetProperty(ref field, value);
+        }
     }
 }

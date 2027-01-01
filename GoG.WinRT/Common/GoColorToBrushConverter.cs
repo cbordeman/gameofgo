@@ -27,15 +27,15 @@ namespace GoG.WinRT.Common
                 EndPoint = new Point(0.5, 1),
                 GradientStops = [
                     new GradientStop()
-                {
-                    Offset = 0.25,
-                    Color = "#FF4D4D4D".ToColor()
-                },
-                new GradientStop()
-                {
-                    Offset = 0.993,
-                    Color = Colors.Black
-                }
+                    {
+                        Offset = 0.25,
+                        Color = "#FF5A5A5A".ToColor()
+                    },
+                    new GradientStop()
+                    {
+                        Offset = 0.993,
+                        Color = "#FF1D1D1D".ToColor()//Colors.Black
+                    }
                 ]
             };
 
@@ -49,15 +49,15 @@ namespace GoG.WinRT.Common
                 EndPoint = new Point(0.5, 1),
                 GradientStops = [
                     new GradientStop()
-                {
-                    Offset = 0.25,
-                    Color = Colors.White
-                },
-                new GradientStop()
-                {
-                    Offset = 0.993,
-                    Color = "#FFCBCBCB".ToColor()
-                }
+                    {
+                        Offset = 0.25,
+                        Color = Colors.White
+                    },
+                    new GradientStop()
+                    {
+                        Offset = 0.993,
+                        Color = "#FFCBCBCB".ToColor()
+                    }
                 ]
             };
         }
@@ -69,8 +69,10 @@ namespace GoG.WinRT.Common
                 switch (color)
                 {
                     case GoColor.Black:
+                        return blackBrush;
                         break;
                     case GoColor.White:
+                        return whiteBrush;
                         break;
                 }
             }
