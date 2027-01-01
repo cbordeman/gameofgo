@@ -6,131 +6,158 @@
   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
   xmlns:mvvm="using:Microsoft.Practices.Prism.Mvvm"
   xmlns:storeApps="using:Microsoft.Practices.Prism.StoreApps"
-  xmlns:viewModels="using:GoG.WinRT.ViewModels"
-  d:DataContext="{d:DesignInstance viewModels:MainPageViewModel}"
+  xmlns:viewModels2="using:GoG.WinRT.ViewModels"
+  xmlns:winRt="using:GoG.WinRT"
+  x:Name="pageRoot"
+  d:DataContext="{d:DesignInstance viewModels2:MainPageViewModel}"
   mvvm:ViewModelLocator.AutoWireViewModel="True"
+  Background="Black"
   mc:Ignorable="d">
+  <!--  d:DataContext="{d:DesignInstance viewModels2:SinglePlayerPageViewModel}"  -->
 
-  <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
-    <Grid.ColumnDefinitions>
-      <ColumnDefinition Width="Auto" />
-      <ColumnDefinition Width="*" />
-    </Grid.ColumnDefinitions>
+  <Page.Resources>
+    <winRt:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+  </Page.Resources>
 
-    <SplitView
-      x:Name="Splitter"
-      Grid.Column="1"
-      IsPaneOpen="True">
-      <SplitView.Pane>
-        <RelativePanel Background="{ThemeResource SystemControlBackgroundChromeMediumBrush}">
-          <StackPanel x:Name="HeaderPanel" Orientation="Horizontal">
-            <Image
-              x:Name="WindowsLogo"
-              Margin="0,15,0,0"
-              Source="Assets/windows-sdk.png"
-              Stretch="None" />
-            <!--<TextBlock x:Name="Header" Text="Windows platform sample" Style="{StaticResource TagLineTextStyle}" Margin="0,15,0,0" />-->
-          </StackPanel>
-          <!--<TextBlock x:Name="SampleTitle" Text="{x:Bind SAMPLE_NAME}" Style="{StaticResource SampleHeaderTextStyle}" TextWrapping="Wrap" RelativePanel.Below="HeaderPanel" Margin="0,10,0,0"/>-->
+  <!--
+    This grid acts as a root panel for the page that defines two rows:
+    * Row 0 contains the back button and page title
+    * Row 1 contains the rest of the page layout
+  -->
+  <ScrollViewer HorizontalAlignment="Stretch" HorizontalScrollBarVisibility="Disabled">
+    <Grid Style="{StaticResource LayoutRootStyle}">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
 
-          <!--<ListBox x:Name="ScenarioControl" SelectionChanged="ScenarioControl_SelectionChanged"
-                 SelectionMode="Single" HorizontalAlignment="Left" Style="{StaticResource ScenarioListBoxStyle}"
-                 VerticalAlignment="Top" RelativePanel.Below="SampleTitle" Margin="0,10,0,0" RelativePanel.Above="FooterPanel">
-            <ListBox.ItemTemplate>
-              <DataTemplate x:DataType="local:Scenario">
-                <StackPanel Orientation="Vertical">
-                  <TextBlock Text="{x:Bind Title}" Style="{StaticResource ListItemTitleStyle}"/>
-                  <TextBlock Text="{x:Bind Description, TargetNullValue=''}" Style="{StaticResource ListItemTextStyle}"/>
-                </StackPanel>
-              </DataTemplate>
-            </ListBox.ItemTemplate>
-          </ListBox>-->
+      <!--  Back button and page title  -->
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Button
+          x:Name="BackButton"
+          Command="{Binding GoBackCommand}"
+          Style="{StaticResource BackButtonStyle}" />
+        <TextBlock
+          x:Name="PageTitle"
+          Grid.Column="1"
+          Style="{StaticResource PageHeaderTextStyle}"
+          Text="The Game of Go"
+          TextWrapping="Wrap" />
+      </Grid>
 
-          <StackPanel
-            x:Name="FooterPanel"
-            Orientation="Vertical"
-            RelativePanel.AlignBottomWithPanel="True">
-            <Image
-              Margin="10,0,0,0"
-              HorizontalAlignment="Left"
-              AutomationProperties.Name="Microsoft Logo"
-              Source="Assets/microsoft-sdk.png"
-              Stretch="None" />
-            <!--<TextBlock x:Name="Copyright" Text="&#xA9; Microsoft Corporation. All rights reserved." Style="{StaticResource CopyrightTextStyle}"
-                                   RelativePanel.Above="LinksPanel" Margin="10,10,0,0"
-                                   TextWrapping="Wrap"/>-->
-            <StackPanel
-              x:Name="LinksPanel"
-              Margin="10,10,0,10"
-              Orientation="Horizontal">
-              <!--<HyperlinkButton Content="Trademarks" Tag="http://www.microsoft.com/About/Legal/EN/US/IntellectualProperty/Trademarks/EN-US.aspx"
-                        Click="Footer_Click" FontSize="12" Style="{StaticResource HyperlinkStyle}" />-->
-              <!--<TextBlock Text="|"  Style="{StaticResource SeparatorStyle}" VerticalAlignment="Center" />-->
-              <!--<HyperlinkButton x:Name="PrivacyLink" Content="Privacy" Tag="http://privacy.microsoft.com" Click="Footer_Click" FontSize="12" Style="{StaticResource HyperlinkStyle}"/>-->
-            </StackPanel>
-          </StackPanel>
-        </RelativePanel>
-      </SplitView.Pane>
-      <RelativePanel>
-        <Frame
-          x:Name="ScenarioFrame"
-          Margin="0,5,0,0"
-          RelativePanel.Above="StatusPanel"
-          RelativePanel.AlignTopWithPanel="True" />
-        <StackPanel
-          x:Name="StatusPanel"
-          Orientation="Vertical"
-          RelativePanel.AlignBottomWithPanel="True">
+      <!--  Rest of the page  -->
+      <Grid
+        Grid.Row="1"
+        Margin="10,0,0,0"
+        VerticalAlignment="Top">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  Single Player  -->
+        <StackPanel>
           <TextBlock
-            x:Name="StatusLabel"
-            Margin="0,0,0,10"
-            Text="Status:"
-            TextWrapping="Wrap" />
-          <Border x:Name="StatusBorder" Margin="0,0,0,0">
-            <TextBlock
-              x:Name="StatusBlock"
-              MinWidth="{Binding ElementName=Splitter, Path=ActualWidth}"
-              MaxHeight="200"
-              Margin="20,10,10,20"
-              FontWeight="Bold"
-              TextTrimming="CharacterEllipsis"
-              TextWrapping="Wrap" />
-          </Border>
+            VerticalAlignment="Center"
+            Style="{StaticResource BodyTextStyle}"
+            Text="Learn and Play against Fuego AI"
+            TextWrapping="WrapWholeWords" />
+          <Button
+            Margin="0,8,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Center"
+            Command="{Binding SinglePlayerCommand}"
+            Content="Single Player" />
         </StackPanel>
-      </RelativePanel>
-    </SplitView>
-    <Border Background="{ThemeResource SystemControlBackgroundChromeMediumBrush}">
-      <!--<ToggleButton Style="{StaticResource SymbolButton}" Click="Button_Click" VerticalAlignment="Top" Foreground="{ThemeResource ApplicationForegroundThemeBrush}">
-        <ToggleButton.Content>
-          <FontIcon x:Name="Hamburger" FontFamily="Segoe MDL2 Assets" Glyph="&#xE700;" Margin="0,10,0,0"/>
-        </ToggleButton.Content>
-      </ToggleButton>-->
-    </Border>
 
-    <VisualStateManager.VisualStateGroups>
-      <VisualStateGroup>
-        <VisualState x:Name="wideState">
-          <VisualState.StateTriggers>
-            <AdaptiveTrigger MinWindowWidth="641" />
-          </VisualState.StateTriggers>
-          <VisualState.Setters>
-            <Setter Target="Splitter.DisplayMode" Value="Inline" />
-          </VisualState.Setters>
-        </VisualState>
-        <VisualState x:Name="narrowState">
-          <VisualState.StateTriggers>
-            <AdaptiveTrigger MinWindowWidth="0" />
-          </VisualState.StateTriggers>
-          <VisualState.Setters>
-            <Setter Target="Splitter.DisplayMode" Value="Overlay" />
-          </VisualState.Setters>
-        </VisualState>
-      </VisualStateGroup>
-    </VisualStateManager.VisualStateGroups>
-  </Grid>
+        <!--  Quick Network Play  -->
+        <StackPanel Grid.Row="1" Margin="0,20,0,0">
+          <TextBlock
+            VerticalAlignment="Center"
+            Style="{StaticResource BodyTextStyle}"
+            Text="Online Play"
+            TextWrapping="WrapWholeWords" />
+          <Button
+            Margin="0,8,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Center"
+            Command="{Binding SinglePlayerCommand}"
+            Content="Multiplayer" />
+        </StackPanel>
 
-  <!--<Grid Style="{StaticResource LayoutRootStyle}">
-        <Button HorizontalAlignment="Center" VerticalAlignment="Center" Command="{x:Bind SinglePlayerCommand}"/>
-    </Grid>-->
+        <!--  Local Play versus Human  -->
+        <StackPanel Grid.Row="2" Margin="0,20,0,0">
+          <TextBlock
+            VerticalAlignment="Center"
+            Style="{StaticResource BodyTextStyle}"
+            Text="Play against an in-person human player."
+            TextWrapping="WrapWholeWords" />
+          <Button
+            Margin="0,8,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Center"
+            Command="{Binding SinglePlayerCommand}"
+            Content="Local Single Player" />
+        </StackPanel>
 
+        <!--  Introduction  -->
+        <TextBlock
+          Grid.Row="3"
+          Margin="0,30,0,0"
+          Style="{StaticResource SubheaderTextStyle}"
+          Text="Welcome to Go!"
+          TextWrapping="Wrap" />
+        <TextBlock
+          Grid.Row="4"
+          Style="{StaticResource BodyTextStyle}"
+          Text="According to chess master Emanuel Lasker: &quot;The rules of Go are so elegant, organic, and rigorously logical that if intelligent life forms exist elsewhere in the universe, they almost certainly play Go.&quot;  Players place stones, with the goal to surround and capture their opponent's pieces and territory."
+          TextWrapping="Wrap" />
+
+        <!--  Bottom Buttons  -->
+        <StackPanel
+          Grid.Row="5"
+          Grid.ColumnSpan="2"
+          Margin="0,8,0,0"
+          HorizontalAlignment="Left">
+          <Button
+            Command="{Binding LaunchUrlCommand}"
+            CommandParameter="https://www.agfgo.org/learn-and-play"
+            Content="Learn To Play Go" />
+          <Button
+            Margin="0,5,0,0"
+            HorizontalAlignment="Left"
+            Command="{Binding LaunchUrlCommand}"
+            CommandParameter="mailto:gameofgo@outlook.com"
+            Content="Suggestions and Bugs" />
+          <Button
+            Margin="0,5,0,0"
+            HorizontalAlignment="Left"
+            Command="{Binding LaunchUrlCommand}"
+            CommandParameter="https://github.com/cbordeman/gameofgo"
+            Content="Open Source Project" />
+          <Button
+            Margin="0,5,0,0"
+            HorizontalAlignment="Left"
+            Command="{Binding LaunchUrlCommand}"
+            CommandParameter="https://github.com/cbordeman/gameofgo/blob/master/Privacy%20Notice.md"
+            Content="Privacy Statement" />
+        </StackPanel>
+      </Grid>
+    </Grid>
+
+  </ScrollViewer>
 </storeApps:VisualStateAwarePage>

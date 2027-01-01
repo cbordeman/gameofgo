@@ -38,7 +38,6 @@ public static class ResponsiveText
                 }
                 else
                     AppTypography.Instance.PropertyChanged -= handler;
-
             };
 
             AppTypography.Instance.PropertyChanged += handler;

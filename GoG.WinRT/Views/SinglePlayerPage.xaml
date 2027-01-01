@@ -51,7 +51,7 @@
       <Grid
         x:Name="OptionsGrid"
         Grid.Row="1"
-        Margin="120,0,0,0"
+        Margin="80,0,0,0"
         VerticalAlignment="Top">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto" />
@@ -214,56 +214,16 @@
           VerticalAlignment="Center"
           Command="{Binding PlayCommand}"
           Content="Go!" />
-
-        <!--  Bottom Buttons  -->
-        <Button
-          Grid.Row="11"
-          Grid.Column="0"
-          Grid.ColumnSpan="2"
-          Margin="10,30,0,5"
-          HorizontalAlignment="Left"
-          Command="{Binding LaunchUrlCommand}"
-          CommandParameter="https://www.agfgo.org/learn-and-play"
-          Content="Learn To Play Go" />
-        <Button
-          Grid.Row="12"
-          Grid.Column="0"
-          Grid.ColumnSpan="2"
-          Margin="10,0,0,5"
-          HorizontalAlignment="Left"
-          Command="{Binding LaunchUrlCommand}"
-          CommandParameter="mailto:gameofgo@outlook.com"
-          Content="Suggestions and Bugs" />
-        <Button
-          Grid.Row="13"
-          Grid.Column="0"
-          Grid.ColumnSpan="2"
-          Margin="10,0,0,5"
-          HorizontalAlignment="Left"
-          Command="{Binding LaunchUrlCommand}"
-          CommandParameter="https://github.com/cbordeman/gameofgo"
-          Content="Open Source Project" />
-        <Button
-          Grid.Row="14"
-          Grid.Column="0"
-          Grid.ColumnSpan="2"
-          Margin="10,0,0,5"
-          HorizontalAlignment="Left"
-          Command="{Binding LaunchUrlCommand}"
-          CommandParameter="https://github.com/cbordeman/gameofgo/blob/master/Privacy%20Notice.md"
-          Content="Privacy Statement" />
       </Grid>
 
       <Border
-        Grid.Row="1"
-        Grid.RowSpan="8"
-        Grid.ColumnSpan="8"
+        Grid.RowSpan="2"
         Background="#D8000000"
         Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibilityConverter}}">
         <StackPanel
-          Margin="0,0,0,50"
+          Margin="0,150,0,0"
           HorizontalAlignment="Center"
-          VerticalAlignment="Center">
+          VerticalAlignment="Top">
           <ProgressRing
             Width="40"
             Height="40"

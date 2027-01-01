@@ -172,7 +172,7 @@
     <Setter Property="local:ResponsiveText.Role" Value="SubheaderFontSize" />
 
 
-    <Setter Property="FontWeight" Value="Light" />
+    <Setter Property="FontWeight" Value="SemiBold" />
   </Style>
 
   <Style
@@ -1612,7 +1612,7 @@
     BasedOn="{StaticResource BaseButtonStyle}"
     TargetType="Button">
     <Setter Property="MinWidth" Value="0" />
-    <Setter Property="Margin" Value="36,0,36,0" />
+    <Setter Property="Margin" Value="36,0,22,0" />
     <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="FontFamily" Value="Segoe UI Symbol" />
     <Setter Property="FontWeight" Value="Normal" />
@@ -1628,7 +1628,7 @@
       <Setter.Value>
         <ControlTemplate TargetType="Button">
           <Grid x:Name="RootGrid">
-            <Grid Margin="-1,-16,0,0">
+            <Grid Margin="-1,0,0,0">
               <TextBlock
                 x:Name="BackgroundGlyph"
                 Foreground="{StaticResource BackButtonBackgroundThemeBrush}"
