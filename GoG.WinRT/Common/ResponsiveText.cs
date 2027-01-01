@@ -68,18 +68,18 @@ public static class ResponsiveText
         }
 
         // Set FontSize based on the underlying UWP element type
-        if (target is Control control)
-        {
-            // Covers Button, TextBox, CheckBox, RadioButton, ComboBox, etc.
-            control.FontSize = newSize;
-        }
-        else if (target is TextBlock textBlock)
+        if (target is TextBlock textBlock)
         {
             textBlock.FontSize = newSize;
         }
         else if (target is RichTextBlock richTextBlock)
         {
             richTextBlock.FontSize = newSize;
+        }
+        else if (target is Control control)
+        {
+            // Covers Button, TextBox, CheckBox, RadioButton, ComboBox, etc.
+            control.FontSize = newSize;
         }
         else
             throw new ArgumentException($"Cannot apply {nameof(AppTypography)}.Role attached propery to a control of type {target.GetType().Name}");

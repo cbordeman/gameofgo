@@ -29,6 +29,7 @@
 
   <Style x:Key="BaseControlStyle" TargetType="Control">
     <Setter Property="IsTextScaleFactorEnabled" Value="False" />
+    <Setter Property="HighContrastAdjustment" Value="None" />
 
     <!--  Binds against Typography.BodyFontSize  -->
     <Setter Property="local:ResponsiveText.Role" Value="BodyFontSize" />
@@ -140,8 +141,15 @@
     <Setter Property="Typography.CaseSensitiveForms" Value="True" />
   </Style>
 
+  <Style
+    x:Key="BodyTextStyle"
+    BasedOn="{StaticResource BasicTextStyle}"
+    TargetType="TextBlock">
+    <Setter Property="FontWeight" Value="SemiLight" />
+  </Style>
+
   <!--  For TextBlocks without an explicit Style property  -->
-  <Style BasedOn="{StaticResource BasicTextStyle}" TargetType="TextBlock" />
+  <Style BasedOn="{StaticResource BodyTextStyle}" TargetType="TextBlock" />
 
   <Style
     x:Key="HeaderTextStyle"
@@ -185,13 +193,6 @@
     x:Key="ItemTextStyle"
     BasedOn="{StaticResource BasicTextStyle}"
     TargetType="TextBlock" />
-
-  <Style
-    x:Key="BodyTextStyle"
-    BasedOn="{StaticResource BasicTextStyle}"
-    TargetType="TextBlock">
-    <Setter Property="FontWeight" Value="SemiLight" />
-  </Style>
 
   <Style
     x:Key="CaptionTextStyle"

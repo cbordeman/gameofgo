@@ -17,10 +17,10 @@ public class AppTypography : ViewModel
     private const double SnappedSubheaderFontSize = 17;
 
     private const double NonSnappedBodyFontSize = 20;
-    private const double SnappedBodyFontSize = 15;
+    private const double SnappedBodyFontSize = 13;
 
-    private const double NonSnappedCaptionFontSize = 14;
-    private const double SnappedCaptionFontSize = 12;
+    private const double NonSnappedCaptionFontSize = 12;
+    private const double SnappedCaptionFontSize = 8;
 
 
     public void Adjust()
@@ -74,7 +74,7 @@ public class AppTypography : ViewModel
         }
     }
 
-    private double bodyFontSize = SnappedBodyFontSize;
+    private double bodyFontSize = NonSnappedBodyFontSize;
     public double BodyFontSize
     {
         get => bodyFontSize;
@@ -88,7 +88,7 @@ public class AppTypography : ViewModel
         }
     }
 
-    private double captionFontSize = SnappedCaptionFontSize;
+    private double captionFontSize = NonSnappedCaptionFontSize;
     public double CaptionFontSize
     {
         get => captionFontSize;

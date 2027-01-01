@@ -45,7 +45,7 @@
           x:Name="PageTitle"
           Grid.Column="1"
           Style="{StaticResource PageHeaderTextStyle}"
-          Text="The Game of Go" />
+          Text="Single Player" />
       </Grid>
 
       <Grid
@@ -81,16 +81,8 @@
           <RowDefinition Height="Auto" />
           <RowDefinition />
         </Grid.RowDefinitions>
-        <!--<TextBlock Grid.Row="1"
-                           Grid.Column="0"
-                           Grid.ColumnSpan="2"
-                           Margin="0,12,100,15"
-                           HorizontalAlignment="Left"
-                           VerticalAlignment="Center"
-                           FontSize="30"
-                           Text="Resume Current Game"
-                           Visibility="{Binding IsActiveGame, FallbackValue=Visible,
-                                                Converter={StaticResource BoolToVisibilityConverter}}" />-->
+
+        <!--  Resume Current Game  -->
         <Button
           Grid.Row="2"
           Grid.Column="0"
@@ -100,136 +92,119 @@
           VerticalAlignment="Top"
           Command="{Binding ResumeCommand}"
           Content="Resume Current Game"
-          FontSize="20"
           Visibility="{Binding IsActiveGame, Converter={StaticResource BoolToVisibilityConverter}}" />
 
+        <!--  Start New Game top label  -->
         <TextBlock
           Grid.Row="3"
           Grid.ColumnSpan="2"
           Margin="0,12,0,15"
           HorizontalAlignment="Left"
           VerticalAlignment="Center"
-          FontSize="26"
+          Style="{StaticResource SubheaderTextStyle}"
           Text="Start New Game"
           Visibility="{Binding IsActiveGame, Converter={StaticResource BoolToVisibilityConverter}}" />
 
+        <!--  Size  -->
         <TextBlock
           Grid.Row="4"
           Grid.Column="0"
-          Margin="0,2,0,0"
+          Margin="0,5,0,0"
           HorizontalAlignment="Right"
           VerticalAlignment="Center"
-          FontSize="18"
+          Style="{StaticResource BodyTextStyle}"
           Text="Board Size:" />
         <ComboBox
           Grid.Row="4"
           Grid.Column="1"
           Width="160"
-          Margin="10,0,0,0"
+          Margin="10,5,0,0"
           HorizontalAlignment="Left"
           DisplayMemberPath="Desc"
-          FontSize="18"
           ItemsSource="{Binding Sizes}"
           SelectedValue="{Binding BoardEdgeSize, Mode=TwoWay}"
           SelectedValuePath="Value" />
+
+        <!--  Difficulty Level  -->
         <TextBlock
           Grid.Row="5"
           Grid.Column="0"
-          Margin="10,17,0,0"
+          Margin="0,5,0,0"
           HorizontalAlignment="Right"
           VerticalAlignment="Center"
-          FontSize="18"
+          Style="{StaticResource BodyTextStyle}"
           Text="Difficulty Level:" />
         <ComboBox
           Grid.Row="5"
           Grid.Column="1"
           Width="160"
-          Margin="10,15,0,0"
+          Margin="10,5,0,0"
           HorizontalAlignment="Left"
           DisplayMemberPath="Desc"
-          FontSize="18"
           ItemsSource="{Binding Difficulties}"
           SelectedValue="{Binding DifficultyLevel, Mode=TwoWay}"
           SelectedValuePath="Value" />
+
+        <!--  Color  -->
         <TextBlock
           Grid.Row="6"
           Grid.Column="0"
-          Margin="0,17,0,0"
+          Margin="0,5,0,0"
           HorizontalAlignment="Right"
           VerticalAlignment="Center"
-          FontSize="18"
+          Style="{StaticResource BodyTextStyle}"
           Text="Color:" />
         <ComboBox
           Grid.Row="6"
           Grid.Column="1"
           Width="160"
-          Margin="10,15,0,0"
+          Margin="10,5,0,0"
           HorizontalAlignment="Left"
           DisplayMemberPath="Desc"
-          FontSize="18"
           ItemsSource="{Binding Colors}"
           SelectedValue="{Binding Color, Mode=TwoWay}"
           SelectedValuePath="Value" />
 
         <!--<TextBlock Grid.Row="7"
                            Grid.Column="0"
-                           Margin="0,17,0,0"
+                           Margin="0,5,0,0"
                            HorizontalAlignment="Right"
                            VerticalAlignment="Center"
-                           FontSize="18"
                            Text="Komi:" />-->
         <!--<TextBox x:Name="KomiTB"
                          Grid.Row="7"
                          Grid.Column="1"
                          Width="160"
-                         Margin="10,15,0,0"
+                         Margin="10,5,0,0"
                          HorizontalAlignment="Left"
-                         FontSize="18"
+
                          InputScope="Number"
                          Text="{Binding Komi,
                                         Mode=TwoWay}"
                          TextChanged="KomiTB_OnTextChanged" />-->
 
-        <!--<TextBlock Grid.Row="8"
-                           Grid.Column="0"
-                           Margin="10,17,0,0"
-                           HorizontalAlignment="Right"
-                           VerticalAlignment="Center"
-                           FontSize="18"
-                           Text="Second Per Turn:" />
-                <ComboBox Grid.Row="8"
-                          Grid.Column="1"
-                          Width="160"
-                          Margin="10,15,0,0"
-                          HorizontalAlignment="Left"
-                          DisplayMemberPath="Desc"
-                          FontSize="18"
-                          ItemsSource="{Binding Seconds}"
-                          SelectedValue="{Binding SecondsPerTurn,
-                                                  Mode=TwoWay}"
-                          SelectedValuePath="Value" />-->
-
+        <!--  Name  -->
         <TextBlock
+          x:Name="NameLabel"
           Grid.Row="9"
           Grid.Column="0"
-          Margin="0,17,0,0"
+          Margin="0,5,0,0"
           HorizontalAlignment="Right"
           VerticalAlignment="Center"
-          FontSize="18"
+          Style="{StaticResource BodyTextStyle}"
           Text="Your Name:" />
         <TextBox
           x:Name="NameTB"
           Grid.Row="9"
           Grid.Column="1"
           Width="160"
-          Margin="10,15,0,0"
+          Margin="10,5,0,0"
           HorizontalAlignment="Left"
-          FontSize="18"
           MaxLength="20"
           Text="{Binding Name, Mode=TwoWay}"
           TextChanged="NameTB_OnTextChanged" />
 
-        <!--Style="{StaticResource BaseButtonStyle}"-->
+        <!--  Go Buttton  -->
         <Button
           Grid.Row="10"
           Grid.Column="1"
@@ -249,8 +224,7 @@
           HorizontalAlignment="Left"
           Command="{Binding LaunchUrlCommand}"
           CommandParameter="https://www.agfgo.org/learn-and-play"
-          Content="Learn To Play Go"
-          />
+          Content="Learn To Play Go" />
         <Button
           Grid.Row="12"
           Grid.Column="0"
@@ -259,8 +233,7 @@
           HorizontalAlignment="Left"
           Command="{Binding LaunchUrlCommand}"
           CommandParameter="mailto:gameofgo@outlook.com"
-          Content="Suggestions and Bugs"
-          />
+          Content="Suggestions and Bugs" />
         <Button
           Grid.Row="13"
           Grid.Column="0"
@@ -269,8 +242,7 @@
           HorizontalAlignment="Left"
           Command="{Binding LaunchUrlCommand}"
           CommandParameter="https://github.com/cbordeman/gameofgo"
-          Content="Open Source Project"
-          />
+          Content="Open Source Project" />
         <Button
           Grid.Row="14"
           Grid.Column="0"
@@ -279,8 +251,7 @@
           HorizontalAlignment="Left"
           Command="{Binding LaunchUrlCommand}"
           CommandParameter="https://github.com/cbordeman/gameofgo/blob/master/Privacy%20Notice.md"
-          Content="Privacy Statement"
-          />
+          Content="Privacy Statement" />
       </Grid>
 
       <Border
@@ -301,7 +272,6 @@
             IsActive="{Binding IsBusy}" />
           <TextBlock
             HorizontalAlignment="Center"
-            FontSize="26"
             FontWeight="Normal"
             Text="{Binding BusyMessage}" />
         </StackPanel>
