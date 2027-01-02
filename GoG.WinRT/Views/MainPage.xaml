@@ -84,7 +84,7 @@
             Content="Single Player" />
         </StackPanel>
 
-        <!--  Quick Network Play  -->
+        <!--  Online Play  -->
         <StackPanel Grid.Row="1" Margin="0,20,0,0">
           <TextBlock
             VerticalAlignment="Center"
@@ -102,16 +102,16 @@
         <!--  Local Play versus Human  -->
         <StackPanel Grid.Row="2" Margin="0,20,0,0">
           <TextBlock
-            VerticalAlignment="Center"
+            VerticalAlignment="Center" 
             Style="{StaticResource BodyTextStyle}"
-            Text="Play against an in-person human player."
+            Text="Play with a real life human"
             TextWrapping="WrapWholeWords" />
           <Button
             Margin="0,8,0,0"
             HorizontalAlignment="Left"
             VerticalAlignment="Center"
             Command="{Binding SinglePlayerCommand}"
-            Content="Local Single Player" />
+            Content="One-on-One Play" />
         </StackPanel>
 
         <!--  Introduction  -->

@@ -140,14 +140,13 @@
       </Grid.ColumnDefinitions>
       <Button
         x:Name="BackButton"
-        Margin="0,0,20,0"
         Command="{Binding GoBackCommand}"
-        Style="{StaticResource BackButtonStyle}" />
+        Style="{StaticResource SnappedBackButtonStyle}" />
       <TextBlock
         x:Name="PageTitle"
         Grid.Column="1"
         Style="{StaticResource PageSubheaderTextStyle}"
-        Text="The Game of Go" />
+        Text="{Binding Title}" />
     </Grid>
 
     <!--  Black info/controls  -->

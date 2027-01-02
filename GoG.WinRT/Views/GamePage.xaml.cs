@@ -27,56 +27,37 @@ public sealed partial class GamePage
         Board.Loaded += Board_Loaded;
     }
 
-    protected override void OnNavigatedTo(NavigationEventArgs e)
-    {
-        base.OnNavigatedTo(e);
-
-        
-    }
-
     private void Board_Loaded(object sender, RoutedEventArgs e)
     {
-        Dispatcher.RunAsync(CoreDispatcherPriority.Low, () =>
-        {
-            Board.FixPieces();
-        });
+        _ = Dispatcher.RunAsync(CoreDispatcherPriority.Low, Board.FixPieces);
     }
 
     public void BoardScrollViewer_SizeChanged(object sender, Windows.UI.Xaml.SizeChangedEventArgs e)
     {
-        double size = Math.Min(BoardScrollViewer.ViewportWidth, BoardScrollViewer.ViewportHeight);
+        var size = Math.Min(BoardScrollViewer.ViewportWidth, BoardScrollViewer.ViewportHeight);
 
         if (size > 0)
         {
             Board.Width = size;
-            Board.Height = size;
-
-            //Dispatcher.RunAsync(CoreDispatcherPriority.High, () =>
-            //{
-            //    //var size = Math.Min(BottomRow.ActualHeight, LeftColumn.ActualWidth);
-            //    //SmallBoardScrollViewer.Width = SmallBoardScrollViewer.Height = size;
-            //    //SmallBoard.Width = SmallBoard.Height = size;
-
-            //    Board.FixPieces();
-            //});
+            Board.Height = size;            
         }
     }
 
-    private GamePageViewModel _viewModel;
+    private GamePageViewModel viewModel;
 
     private void OnDataContextChanged(FrameworkElement sender, DataContextChangedEventArgs args)
     {
         // Unsubscribe from old viewmodel's events.
-        if (_viewModel != null)
-            _viewModel.PropertyChanged -= ViewModelOnPropertyChanged;
+        if (viewModel != null)
+            viewModel.PropertyChanged -= ViewModelOnPropertyChanged;
 
 
-        _viewModel = DataContext as GamePageViewModel;
+        viewModel = DataContext as GamePageViewModel;
 
         // Subscribe to new viewmodel's events.
-        if (_viewModel != null)
+        if (viewModel != null)
         {
-            _viewModel.PropertyChanged += ViewModelOnPropertyChanged;
+            viewModel.PropertyChanged += ViewModelOnPropertyChanged;
 
             AdjustToVm(nameof(GamePageViewModel.WhoseTurn));
             AdjustToVm(nameof(GamePageViewModel.MessageText));
@@ -100,13 +81,13 @@ public sealed partial class GamePage
 
     private void AdjustToVm(string propertyName)
     {
-        if (_viewModel == null)
+        if (viewModel == null)
             return;
 
         switch (propertyName)
         {
             case nameof(GamePageViewModel.MessageText):
-                if (!String.IsNullOrEmpty(_viewModel.MessageText))
+                if (!String.IsNullOrEmpty(viewModel.MessageText))
                 {
                     Board.DisplayMessageAnimation();
                 }

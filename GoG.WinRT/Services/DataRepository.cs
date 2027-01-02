@@ -15,9 +15,9 @@ namespace GoG.WinRT.Services
     {
         #region Data
 
-        const string GameStateKey = "Repo_ActiveGameState";
+        private const string GameStateKey = "Repo_ActiveGameState";
 
-        readonly ISessionStateService _sessionStateService;
+        private readonly ISessionStateService sessionStateService;
 
         // _fuego is the AI component, written in C++.  It uses threads, but it also
         // hangs, so every time we call methods on it we must create a thread.
@@ -34,7 +34,7 @@ namespace GoG.WinRT.Services
         #region Ctor
         public DataRepository(ISessionStateService sessionStateService)
         {
-            _sessionStateService = sessionStateService;
+            this.sessionStateService = sessionStateService;
 
             if (sessionStateService.SessionState.ContainsKey(GameStateKey))
             {
@@ -108,7 +108,7 @@ namespace GoG.WinRT.Services
             return rval;
         }
 
-        async Task StartProcess(GoGameState state)
+        private async Task StartProcess(GoGameState state)
         {
             if (state != null)
                 _state = state;
@@ -618,7 +618,7 @@ namespace GoG.WinRT.Services
 
             try
             {
-                _sessionStateService.SessionState[GameStateKey] = _state;
+                sessionStateService.SessionState[GameStateKey] = _state;
 
                 //var str = JsonConvert.SerializeObject(_state);
 
@@ -641,9 +641,9 @@ namespace GoG.WinRT.Services
 
             try
             {
-                if (_sessionStateService.SessionState.ContainsKey(GameStateKey))
+                if (sessionStateService.SessionState.ContainsKey(GameStateKey))
                 {
-                    _state = (GoGameState) _sessionStateService.SessionState[GameStateKey];
+                    _state = (GoGameState) sessionStateService.SessionState[GameStateKey];
                 }
 
                 //var storageFolder = ApplicationData.Current.LocalFolder;

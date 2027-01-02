@@ -18,14 +18,11 @@ namespace GoG.WinRT.ViewModels;
 [System.Runtime.InteropServices.Guid("1E724C54-5390-4AEA-AD0D-E46A527243B3")]
 public class GamePageViewModel : PageViewModel
 {
-    #region Ctor
-    public GamePageViewModel(IUnityContainer c)
+    public GamePageViewModel(IUnityContainer c, int whoseTurn)
         : base(c)
-    {        
+    {
+        this.WhoseTurn = whoseTurn;
     }
-    #endregion Ctor
-
-    #region Data
 
     private string _hint;
     //private Space _blackLastMove;
@@ -35,11 +32,11 @@ public class GamePageViewModel : PageViewModel
     private PlayerViewModel[] _players;
 
 
-    #endregion Data
+    public string Title
+    {
+        get; set => SetProperty(ref field, nameof(Title));
+    }
 
-    #region Properties
-
-    #region MessageText
     private string _messageText;
     public string MessageText
     {
@@ -52,9 +49,7 @@ public class GamePageViewModel : PageViewModel
             _messageText = value; OnPropertyChanged(nameof(MessageText));
         }
     }
-    #endregion Message
 
-    #region ActiveGame
     private Guid _activeGame;
     [RestorableState]
     public Guid ActiveGame
@@ -62,9 +57,7 @@ public class GamePageViewModel : PageViewModel
         get { return _activeGame; }
         set { _activeGame = value; OnPropertyChanged("ActiveGame"); }
     }
-    #endregion ActiveGame
 
-    #region Status
     private GoGameStatus _status;
     public GoGameStatus Status
     {
@@ -80,96 +73,70 @@ public class GamePageViewModel : PageViewModel
                 ClearHint();
         }
     }
-    #endregion Status
 
-    #region BoardEdgeSize
     private int _boardEdgeSize;
     public int BoardEdgeSize
     {
         get { return _boardEdgeSize; }
         set { SetProperty(ref _boardEdgeSize, value); }
     }
-    #endregion BoardEdgeSize
 
-    #region Pieces
     private Dictionary<string, PieceStateViewModel> _pieces;
     public Dictionary<string, PieceStateViewModel> Pieces
     {
         get { return _pieces; }
         set { _pieces = value; OnPropertyChanged("Pieces"); }
     }
-    #endregion Pieces
 
-    #region CurrentTurnColor
     private GoColor _currentTurnColor = GoColor.Black;
     public GoColor CurrentTurnColor
     {
         get { return _currentTurnColor; }
         set { SetProperty(ref _currentTurnColor, value); }
     }
-    #endregion CurrentTurnColor
 
-    #region History
     private ObservableCollection<GoMoveHistoryItem> _history;
     public ObservableCollection<GoMoveHistoryItem> History
     {
         get { return _history; }
         set { _history = value; OnPropertyChanged("History"); }
     }
-    #endregion History
 
-    #region WhoseTurn
-    private int _whoseTurn;
+    // This is 0 for Player1, 1 for Player2.  It does
+    // NOT correspond to Black/White.
     public int WhoseTurn
     {
-        get { return _whoseTurn; }
+        get;
         set
         {
-            SetProperty(ref _whoseTurn, value);
-            CurrentTurnColor = _players[_whoseTurn].Color;
+            SetProperty(ref field, value);
+            CurrentTurnColor = _players[field].Color;
             Player1.IsActive = value == 0;
             Player2.IsActive = value == 1;
 
             OnPropertyChanged(nameof(WhoseTurn));
         }
     }
-    #endregion WhoseTurn
 
-    #region CurrentPlayer
     public PlayerViewModel CurrentPlayer
     {
         get { return _players[WhoseTurn]; }
     }
-    #endregion CurrentPlayer
 
-    #region Player1
-    private PlayerViewModel _player1;
+    private PlayerViewModel player1;
     public PlayerViewModel Player1
     {
-        get { return _player1; }
-        set { SetProperty(ref _player1, value); }
+        get => player1;
+        set { SetProperty(ref player1, value); }
     }
-    #endregion Player1
 
-    #region Player2
-    private PlayerViewModel _player2;
+    private PlayerViewModel player2;
     public PlayerViewModel Player2
     {
-        get { return _player2; }
-        set { SetProperty(ref _player2, value); }
+        get { return player2; }
+        set { SetProperty(ref player2, value); }
     }
-    #endregion Player2
 
-    #endregion Properties
-
-    #region Methods
-
-
-    #endregion Methods
-
-    #region Commands
-
-    #region GetHintCommand
     private DelegateCommand _getHintCommand;
     public DelegateCommand GetHintCommand
     {
@@ -245,10 +212,6 @@ public class GamePageViewModel : PageViewModel
         }
     }
 
-    #endregion GetHintCommand
-
-    #region PassCommand
-
     private DelegateCommand<object> passCommand;
     public DelegateCommand<object> PassCommand
     {
@@ -289,9 +252,6 @@ public class GamePageViewModel : PageViewModel
         RaiseCommandsChanged();
     }
 
-    #endregion
-
-    #region PressedCommand
     private DelegateCommand<string> _pressedCommand;
     public DelegateCommand<string> PressedCommand
     {
@@ -366,9 +326,6 @@ public class GamePageViewModel : PageViewModel
         WhoseTurn = WhoseTurn == 0 ? 1 : 0;
     }
 
-    #endregion PressedCommand
-
-    #region ResignCommand
     private DelegateCommand _resignCommand;
     public DelegateCommand ResignCommand
     {
@@ -409,9 +366,7 @@ public class GamePageViewModel : PageViewModel
 
         RaiseCommandsChanged();
     }
-    #endregion ResignCommand
 
-    #region UndoCommand
     private DelegateCommand _undoCommand;
     public DelegateCommand UndoCommand
     {
@@ -419,7 +374,7 @@ public class GamePageViewModel : PageViewModel
     }
     public bool CanUndo()
     {
-        if (_player1 == null || _player2 == null)
+        if (player1 == null || player2 == null)
             return false;
         var humanColor = Player1.PlayerType == PlayerType.Human ? GoColor.Black : GoColor.White;
         if (humanColor == GoColor.Black && Status == GoGameStatus.WhiteWonDueToResignation)
@@ -470,11 +425,6 @@ public class GamePageViewModel : PageViewModel
 
         RaiseCommandsChanged();
     }
-    #endregion UndoCommand
-
-    #endregion Commands
-
-    #region Virtuals
 
     protected override void OnIsBusyChanged()
     {
@@ -530,9 +480,13 @@ public class GamePageViewModel : PageViewModel
         }
 
     }
-    #endregion Virtuals
 
-    #region Private
+    public override void OnNavigatedFrom(Dictionary<string, object> viewState, bool suspending)
+    {
+        base.OnNavigatedFrom(viewState, suspending);
+
+        //LoadGameFromRepoAsync
+    }
 
     private void RaiseCommandsChanged()
     {
@@ -863,7 +817,7 @@ public class GamePageViewModel : PageViewModel
 
         WhoseTurn = state.WhoseTurn == GoColor.Black ? 0 : 1;
         OnPropertyChanged(nameof(WhoseTurn));
-        CurrentTurnColor = _players[_whoseTurn].Color;
+        CurrentTurnColor = _players[WhoseTurn].Color;
 
         SetState(state.Status, state.WinMargin);
 
@@ -923,34 +877,19 @@ public class GamePageViewModel : PageViewModel
     {
         Status = status;
 
-        var humanPlayer = Player1.PlayerType == PlayerType.Human ? Player1 : Player2;
-        var aiPlayer = Player1.PlayerType == PlayerType.Human ? Player2 : Player1;
-
         switch (Status)
         {
             case GoGameStatus.BlackWon:
-                if (humanPlayer.Color == GoColor.Black)
-                    MessageText = "You win by " + margin + " points!";
-                else
-                    MessageText = aiPlayer.Name + " wins by " + margin + " points.";
+                MessageText = "Black won by " + margin + " points.";
                 break;
             case GoGameStatus.WhiteWon:
-                if (humanPlayer.Color == GoColor.White)
-                    MessageText = "You win by " + margin + " points!";
-                else
-                    MessageText = aiPlayer.Name + " wins by " + margin + " points.";
+                MessageText = "White won by " + margin + " points.";
                 break;
             case GoGameStatus.BlackWonDueToResignation:
-                if (humanPlayer.Color == GoColor.Black)
-                    MessageText = aiPlayer.Name + " resigned.  You win!";
-                else
-                    MessageText = "You resigned.  " + aiPlayer.Name + " wins.";
+                MessageText = "White resigns.  Black wins!";
                 break;
             case GoGameStatus.WhiteWonDueToResignation:
-                if (humanPlayer.Color == GoColor.White)
-                    MessageText = aiPlayer.Name + " resigned.  You win!";
-                else
-                    MessageText = "You resigned.  " + aiPlayer.Name + " wins.";
+                MessageText = "Black resigns.  White wins!";
                 break;
         }
     }
@@ -961,17 +900,15 @@ public class GamePageViewModel : PageViewModel
         for (int index = 0; index < split.Length; index++)
         {
             var pos = split[index];
-            if (!String.IsNullOrWhiteSpace(pos) && Pieces.ContainsKey(pos))
+            if (!string.IsNullOrWhiteSpace(pos) && Pieces.ContainsKey(pos))
             {
                 Pieces[pos].Color = goColor;
             }
-            else if (!String.IsNullOrWhiteSpace(pos))
+            else if (!string.IsNullOrWhiteSpace(pos))
             {
                 // Can't set the sequence yet because index is not the correct value.
                 Pieces.Add(pos, new PieceStateViewModel(pos, null, goColor, false, false, false));
             }
         }
     }
-
-    #endregion Private
 }

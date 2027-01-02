@@ -182,8 +182,8 @@ namespace GoG.WinRT.ViewModels
         #region Commands
 
         #region LaunchUrlCommand
-        DelegateCommand<string> _launchUrlCommand;
-        public DelegateCommand<string> LaunchUrlCommand => _launchUrlCommand ?? (_launchUrlCommand = new DelegateCommand<string>(ExecuteLaunchUrl, CanLaunchUrl));
+        private DelegateCommand<string> launchUrlCommand;
+        public DelegateCommand<string> LaunchUrlCommand => launchUrlCommand ?? (launchUrlCommand = new DelegateCommand<string>(ExecuteLaunchUrl, CanLaunchUrl));
         public bool CanLaunchUrl(string url) => true;
         public void ExecuteLaunchUrl(string url)
         {
@@ -191,10 +191,10 @@ namespace GoG.WinRT.ViewModels
             Launcher.LaunchUriAsync(new Uri(url));
         }
         #endregion LaunchUrlCommand
-        
+
         #region PlayCommand
-        DelegateCommand _playCommand;
-        public DelegateCommand PlayCommand => _playCommand ?? (_playCommand = new DelegateCommand(ExecutePlay, CanPlay));
+        private DelegateCommand playCommand;
+        public DelegateCommand PlayCommand => playCommand ?? (playCommand = new DelegateCommand(ExecutePlay, CanPlay));
         public bool CanPlay() => !string.IsNullOrWhiteSpace(Name);
         public void ExecutePlay()
         {
@@ -202,12 +202,12 @@ namespace GoG.WinRT.ViewModels
             StartNewGame();
         }
         #endregion PlayCommand
-       
+
         #region ResumeCommand
-        DelegateCommand _resumeCommand;
+        private DelegateCommand resumeCommand;
         public DelegateCommand ResumeCommand
         {
-            get { return _resumeCommand ?? (_resumeCommand = new DelegateCommand(ExecuteResume, CanResume)); }
+            get { return resumeCommand ?? (resumeCommand = new DelegateCommand(ExecuteResume, CanResume)); }
         }
         public bool CanResume()
         {
